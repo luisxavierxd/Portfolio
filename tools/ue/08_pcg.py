@@ -25,8 +25,11 @@ WATER_Z = meta["water_z_m"] * 100
 def build_graph(name, entries, density, scale, slope_min=0.55, noise_floor=0.35, extent=50.0):
     path = f"/Game/Lab/PCG/{name}"
     if L.does_asset_exist(path):
-        L.delete_asset(path)
-    g = at.create_asset(name, "/Game/Lab/PCG", unreal.PCGGraph, unreal.PCGGraphFactory())
+        g = unreal.load_asset(path)       # in use by a volume: rebuild its nodes in place
+        for n in list(g.get_editor_property("nodes")):
+            g.remove_node(n)
+    else:
+        g = at.create_asset(name, "/Game/Lab/PCG", unreal.PCGGraph, unreal.PCGGraphFactory())
     inp = g.get_input_node()
     out = g.get_output_node()
     ray, _ = add(g, unreal.PCGWorldRayHitSettings)
@@ -108,7 +111,7 @@ flowers = meshes("/Game/PN_MeadowFlowers/", "flower")
 print("meshes", len(clumps), len(wild), len(tall), len(flowers))
 
 near = build_graph("PCG_ShoreMeadow", [(m, 8) for m in clumps] + [(m, 2) for m in wild] + [(m, 0.3) for m in flowers],
-                   10.0, (1.0, 1.9), slope_min=0.35, noise_floor=0.7, extent=12.0)
+                   10.0, (0.6, 1.1), slope_min=0.35, noise_floor=0.7, extent=12.0)   # knee-high: the lake stays visible
 valley = build_graph("PCG_ValleyGrass", [(m, 8) for m in clumps] + [(m, 0.6) for m in tall] + [(m, 0.05) for m in flowers],
                      0.22, (2.2, 3.6), slope_min=0.45, noise_floor=0.45, extent=60.0)   # ~2M points over 3 km: more and PCG silently gives up
 

@@ -5,12 +5,13 @@ invisible, sólo colisiona; al terreno visible se le quita la colisión."""
 import unreal, time
 L = unreal.EditorAssetLibrary
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-path = "/Game/Lab/Terrain/SM_TerrainCollision"
+VER = globals().get("VER", "")
+path = f"/Game/Lab/Terrain/SM_TerrainCollision{VER}"
 if not L.does_asset_exist(path):
     t = unreal.AssetImportTask()
     t.filename = "E:/Portfolio/lab-src/ue/terrain_valley_col.fbx"
     t.destination_path = "/Game/Lab/Terrain"
-    t.destination_name = "SM_TerrainCollision"
+    t.destination_name = f"SM_TerrainCollision{VER}"
     t.automated = True
     t.save = True
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])

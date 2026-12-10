@@ -51,7 +51,11 @@ def height(x, y):
     # a clean step through the waterline: bed at -LAKE_DEPTH, bank rising to +0.4 m within 25 m
     basin = -LAKE_DEPTH * (1 - smooth(R * 0.55, R, r))
     shore = -1.6 * (1 - smooth(R - 5, R + 25, r)) + 0.4 * smooth(R, R + 25, r)
-    return floor + slopes + ring + basin + shore
+    z = floor + slopes + ring + basin + shore
+    # outside the lake no ground may dip under the water: no stray puddles in the meadow
+    if r > R + 30:
+        z = max(z, WATER_Z + 0.3 + 0.5 * smooth(R + 30, R + 120, r))
+    return z
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.mesh.primitive_grid_add(x_subdivisions=RES, y_subdivisions=RES, size=SIZE, location=(0, 0, 0))
