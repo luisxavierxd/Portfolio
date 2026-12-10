@@ -1,0 +1,19 @@
+{
+ "_doc": "Two fixed shots of the exterior. sun = [pitch, yaw] of the directional light while rendering that shot.",
+ "aerial": {
+  "camera": "Station_Aerial",
+  "sun": [
+   -13,
+   205
+  ],
+  "exposure": 10.9
+ },
+ "shore": {
+  "camera": "Station_Exterior",
+  "sun": [
+   -14,
+   32
+  ],
+  "exposure": 10.6
+ }
+}

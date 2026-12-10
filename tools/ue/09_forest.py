@@ -21,6 +21,8 @@ world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_wor
 meta = json.loads(open("E:/Portfolio/lab-src/ue/valley.json", encoding="utf-8").read())
 WATER = meta["water_z_m"] * 100
 CAM = [v * 100 for v in meta["camera"]]
+CAM[0] -= 8000            # 80 m back from the bank, inside the forest's edge: trees before the lake
+SHOTS = json.loads(open("E:/Portfolio/repo/tools/ue/shots.json", encoding="utf-8").read())
 
 for a in eas.get_all_level_actors():
     if a.get_actor_label().startswith("LluviaDeOro") or a.get_actor_label() == "Station_Aerial":
@@ -59,9 +61,10 @@ while len(placed) < COUNT and tries < COUNT * 25:
         continue
     # keep the shore camera's view over the lake open, and its immediate surroundings clear
     dx, dy = x - CAM[0], y - CAM[1]
-    if math.hypot(dx, dy) < 3500:
+    if math.hypot(dx, dy) < 1800:
         continue
-    if dx > 0 and abs(math.degrees(math.atan2(dy, dx))) < 24 and math.hypot(dx, dy) < 70000:
+    # a window toward the lake, narrow near the camera so trees frame it on both sides
+    if dx > 0 and abs(math.degrees(math.atan2(dy, dx))) < (9 if math.hypot(dx, dy) < 6000 else 15) and math.hypot(dx, dy) < 70000:
         continue
     if any((x - px) ** 2 + (y - py) ** 2 < MIN_DIST ** 2 for px, py, _ in placed):
         continue
@@ -72,6 +75,11 @@ while len(placed) < COUNT and tries < COUNT * 25:
     if nrm.z < 0.8 or loc.z < WATER + 60 or not dry_around(x, y, INNER_PAD):
         continue
     placed.append((x, y, loc))
+# a few hand-placed framing trees for the shore shot: left and right, near and mid
+for fx, fy in ((2600, -2300), (4200, 2900), (9000, -4200), (12000, 4800)):
+    g = ground(CAM[0] + fx, CAM[1] + fy)
+    if g:
+        placed.append((CAM[0] + fx, CAM[1] + fy, g[0]))
 
 for i, (x, y, loc) in enumerate(placed):
     var = random.choice("ABCD")   # the full-canopy variants
@@ -113,10 +121,10 @@ aerial = eas.spawn_actor_from_class(unreal.CineCameraActor, unreal.Vector(*src),
 aerial.set_actor_label("Station_Aerial")
 setup_cam(aerial, 30.0, 110000.0, 16.0)
 
-# sun: low, from beyond the far shore but off to the right of the shore shot, so it backlights
-# the forest across the lake (shafts in the volumetric fog) without sitting in frame
+# light per shot lives in shots.json (the render script applies it); leave the aerial one set
 sun = A["Sun"]
-sun.set_actor_rotation(unreal.Rotator(roll=0, pitch=-13, yaw=205), False)
+sr = SHOTS["aerial"]["sun"]
+sun.set_actor_rotation(unreal.Rotator(roll=0, pitch=sr[0], yaw=sr[1]), False)
 fc = A["Fog"].component
 fc.set_editor_property("fog_density", 0.006)
 fc.set_editor_property("volumetric_fog_scattering_distribution", 0.8)

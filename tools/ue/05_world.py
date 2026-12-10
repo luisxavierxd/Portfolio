@@ -43,70 +43,8 @@ if bs:
     bs.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
 L.save_asset(mesh.get_path_name())
 
-# --- painterly terrain material -----------------------------------------------------
-MP = "/Game/Lab/Materials/M_Terrain"
-if L.does_asset_exist(MP):
-    mat = unreal.load_asset(MP)          # referenced by the terrain: rebuild in place
-    ME.delete_all_material_expressions(mat)
-else:
-    mat = at.create_asset("M_Terrain", "/Game/Lab/Materials", unreal.Material, unreal.MaterialFactoryNew())
-def node(cls, x, y):
-    return ME.create_material_expression(mat, cls, x, y)
-def rgb(r, g, b, x, y):
-    n = node(unreal.MaterialExpressionConstant3Vector, x, y)
-    n.set_editor_property("constant", unreal.LinearColor(r, g, b, 1))
-    return n
-def const(v, x, y):
-    n = node(unreal.MaterialExpressionConstant, x, y)
-    n.set_editor_property("r", v)
-    return n
-def lerp(a, b, alpha, x, y):
-    n = node(unreal.MaterialExpressionLinearInterpolate, x, y)
-    ME.connect_material_expressions(a, "", n, "A")
-    ME.connect_material_expressions(b, "", n, "B")
-    ME.connect_material_expressions(alpha, "", n, "Alpha")
-    return n
-
-wp = node(unreal.MaterialExpressionWorldPosition, -1400, 0)
-nrm = node(unreal.MaterialExpressionVertexNormalWS, -1400, 300)
-up = node(unreal.MaterialExpressionComponentMask, -1200, 300)
-up.set_editor_property("r", False); up.set_editor_property("g", False); up.set_editor_property("b", True)
-ME.connect_material_expressions(nrm, "", up, "")
-hz = node(unreal.MaterialExpressionComponentMask, -1200, 0)
-hz.set_editor_property("r", False); hz.set_editor_property("g", False); hz.set_editor_property("b", True)
-ME.connect_material_expressions(wp, "", hz, "")
-
-# variation noise over the meadow (large patches of lighter, yellower grass)
-nz = node(unreal.MaterialExpressionNoise, -1200, -300)
-nz.set_editor_property("scale", 0.00012)
-nz.set_editor_property("levels", 4)
-nz.set_editor_property("output_min", 0.0)
-ME.connect_material_expressions(wp, "", nz, "Position")
-
-grass_a = rgb(0.06, 0.22, 0.03, -900, -500)    # deep lush green
-grass_b = rgb(0.24, 0.36, 0.05, -900, -400)    # sunny yellow-green
-grass = lerp(grass_a, grass_b, nz, -700, -450)
-rock = rgb(0.10, 0.095, 0.12, -900, -200)      # dark violet-grey rock (reads light in sun)
-snow = rgb(0.95, 0.93, 0.98, -900, -100)
-
-slope = node(unreal.MaterialExpressionSmoothStep, -900, 300)   # 1 on flat ground
-ME.connect_material_expressions(up, "", slope, "Value")
-slope.set_editor_property("const_min", 0.72)
-slope.set_editor_property("const_max", 0.86)
-land = lerp(rock, grass, slope, -500, -300)
-
-snowline = node(unreal.MaterialExpressionSmoothStep, -900, 100)   # cm: snow from ~330 m up
-ME.connect_material_expressions(hz, "", snowline, "Value")
-snowline.set_editor_property("const_min", 52000.0)
-snowline.set_editor_property("const_max", 60000.0)
-snow_flat = node(unreal.MaterialExpressionMultiply, -700, 150)
-ME.connect_material_expressions(snowline, "", snow_flat, "A")
-ME.connect_material_expressions(slope, "", snow_flat, "B")
-base = lerp(land, snow, snow_flat, -300, -200)
-ME.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
-ME.connect_material_property(const(0.92, -300, 100), "", unreal.MaterialProperty.MP_ROUGHNESS)
-ME.recompile_material(mat)
-L.save_asset(MP)
+# --- painterly terrain material: tools/ue/05a_terrain_material.py ------------------------
+exec(open("E:/Portfolio/repo/tools/ue/05a_terrain_material.py", encoding="utf-8").read())
 mesh.set_material(0, mat)
 L.save_asset(mesh.get_path_name())
 

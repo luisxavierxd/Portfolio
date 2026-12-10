@@ -113,7 +113,7 @@ print("meshes", len(clumps), len(wild), len(tall), len(flowers))
 near = build_graph("PCG_ShoreMeadow", [(m, 8) for m in clumps] + [(m, 2) for m in wild] + [(m, 0.3) for m in flowers],
                    10.0, (0.6, 1.1), slope_min=0.35, noise_floor=0.7, extent=12.0)   # knee-high: the lake stays visible
 valley = build_graph("PCG_ValleyGrass", [(m, 8) for m in clumps] + [(m, 0.6) for m in tall] + [(m, 0.05) for m in flowers],
-                     0.22, (2.2, 3.6), slope_min=0.45, noise_floor=0.45, extent=60.0)   # ~2M points over 3 km: more and PCG silently gives up
+                     0.22, (2.2, 3.6), slope_min=0.45, noise_floor=0.8, extent=60.0)   # ~2M points over 3 km: more and PCG silently gives up
 
 cx, cy = meta["camera"][0] * 100, meta["camera"][1] * 100
 volume("PCG_Shore", near, (cx - 2000, cy, 0), (9000, 9000, 20000))          # ~180 m square around the camera's shore
