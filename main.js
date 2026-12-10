@@ -94,7 +94,7 @@
       'proj.elyos.traceAria': 'Traza ilustrativa, no datos crudos: el lazo pasa de ruidoso a limpio y regular',
       'proj.elyos.traceTitle': 'Ilustrativa, no datos crudos',
       'proj.elyos.role': 'Lead de la división ADC y del control del motor · owner de la org',
-      'proj.elyos.blurb': 'Lidero toda la división del Autonomous Driving Challenge y el firmware del driver del motor del equipo Elyos Racing (Shell Eco-marathon). En el driver FOC (Teensy 4.1) implementé el muestreo de corriente sincronizado con el PWM: el cómputo del lazo bajó de ≈68 a ≈5.4 µs y el jitter de ≈27 a ≈0.6 µs, medidos en banco. Ahora encabezo el paso a FOC sensorless. Construí la mayor parte del stack ROS 2 del ADC (estimación, planeación y actuación), con perfiles de velocidad de energía óptima y un gemelo digital en Gazebo e Isaac Sim que ya corre en paralelo al hardware en banco. También diseñé la gobernanza y la gestión del equipo en GitHub, siguiendo PMBOK 8: 13 repos con CI.',
+      'proj.elyos.blurb': 'Lidero toda la división del Autonomous Driving Challenge y el firmware del driver del motor del equipo Elyos Racing (Shell Eco-marathon). En el driver FOC (Teensy 4.1) implementé el muestreo de corriente sincronizado con el PWM: el cómputo del lazo bajó de ≈68 a ≈5.4 µs y el jitter de ≈27 a ≈0.6 µs, medidos en banco. Ahora encabezo el paso a FOC sensorless. Presenté el driver en la expo de NXP, y el coche completo, sobre todo la parte autónoma, en la FIL de Guadalajara. Construí la mayor parte del stack ROS 2 del ADC (estimación, planeación y actuación), con perfiles de velocidad de energía óptima y un gemelo digital en Gazebo e Isaac Sim que ya corre en paralelo al hardware en banco. También diseñé la gobernanza y la gestión del equipo en GitHub, siguiendo PMBOK 8: 13 repos con CI.',
       'proj.elyos.ms.head': 'Hitos del ADC',
       'proj.elyos.ms.state': 'en calibración',
       'proj.elyos.ms.1': 'Stack ROS 2 en SIL',
@@ -138,8 +138,8 @@
 
       'cat.telemetria.name': 'Telemetría y potencia',
       'cat.telemetria.line': 'Coches de competencia que se explican solos: telemetría en pista y los sistemas de potencia que la alimentan.',
-      'cat.telemetria.count': '2 canales',
-      'cat.telemetria.more': 'Ver los 2 · Telemetría',
+      'cat.telemetria.count': '4 canales',
+      'cat.telemetria.more': 'Ver los 4 · Telemetría',
 
       'cat.software.name': 'Software y herramientas',
       'cat.software.line': 'Las herramientas: plataformas, mapas y utilidades que uso —o entrego— para que otros trabajen más rápido.',
@@ -201,15 +201,14 @@
       'proj.madrams.tagline': 'Formación del equipo Baja SAE, trazada sobre el coche real.',
       'proj.madrams.blurb': 'Programa de nuevo ingreso de MadRams (Minibaja SAE, Tec GDL): Telemetría y CAD en SolidWorks, tres niveles cada uno. En Telemetría las sesiones se mapean a subsistemas del coche —potenciómetro de suspensión, dos DS18B20 en motor y CVT, IMU MPU6050, GPS a microSD— y los niveles altos salen con documentos que se usan tal cual: el pinout firmado de la ECU en ESP32, el presupuesto de enlace LoRa a 915 MHz y la pantalla de pits en Grafana.',
 
-      'proj.cuaderno.unit': 'sesiones · 2 cursos',
+      'proj.cuaderno.unit': 'sesiones · 6 cursos',
       'proj.cuaderno.tagline': 'Clases universitarias de cálculo y física, autogestionadas. Proyecto de alumnos, no oficial.',
-      'proj.cuaderno.blurb': 'Cursos autogestionados de Cálculo 1 y Física 1 para alumnos de nuevo ingreso: labs que comparan tu respuesta con la real, bancos de preguntas y simulacros de examen. Sitio estático con CI en cada push (Playwright, WCAG AA).',
+      'proj.cuaderno.blurb': 'Cursos autogestionados de Cálculo 1–3 y Física 1–3: labs que comparan tu respuesta con la real, bancos de preguntas y simulacros de examen. Sitio estático con CI en cada push (Playwright, WCAG AA).',
       'proj.cuaderno.note': 'Diseño instruccional, arquitectura de datos y estrategia de validación propios; implementación asistida por IA (Claude Code).',
       'proj.cuaderno.license': 'Código: MIT. Contenido educativo (lecciones adaptadas de OpenStax; ejemplos, ejercicios, problemas, bancos y formularios propios): CC BY-NC-SA 4.0.',
-      'proj.cuaderno.thumb.alt': 'Lab de antiderivadas: escribes tu F(x), se verifica contra f(x) y se anima el Teorema Fundamental.',
       'proj.cuaderno.ci.alt': 'Estado del CI (GitHub Actions): validate',
       'proj.cuaderno.panel.eyebrow': 'Qué trae',
-      'proj.cuaderno.panel.body': '2 cursos completos, 15 sesiones cada uno; Cálculo 2–3 y Física 2–3 en plan. Cada sesión: lección paso a paso → lab animado → ejercicios parametrizados → quiz.',
+      'proj.cuaderno.panel.body': '6 cursos completos, 15 sesiones cada uno: Cálculo 1, Cálculo 2 (multivariable), Cálculo 3 (ecuaciones diferenciales), Física 1, Física 2 (sistemas eléctricos) y Física 3 (sistemas electromagnéticos). Cada sesión: lección paso a paso → lab animado → ejercicios parametrizados → quiz.',
       'proj.cuaderno.panel.p1': 'Por curso: banco de 100 preguntas por sesión, simulacros de examen con incisos encadenados y formulario imprimible (carta, ≤ 2 hojas).',
       'proj.cuaderno.panel.p2': 'HTML/CSS/JS vanilla sin build step; KaTeX, math.js, MathLive (editor de fórmulas estilo WebAssign), anime.js y manim-web.',
       'proj.cuaderno.panel.p3': 'npm run validate: esquemas y links, contraste WCAG AA en ambos temas, labs y ejemplos verificados en cientos de instancias, motor de quizzes y QA Playwright a 360/1024/1440 px, claro/oscuro y reduced-motion.',
@@ -224,6 +223,18 @@
       'proj.coche.tagline': 'El coche Baja real, hablando por radio en pista.',
       'proj.coche.blurb': 'Sistema de telemetría del Minibaja SAE de MadRams: un ESP32 transmite por radio LoRa/SX1262 a pits, donde un convertidor serial escribe directo en InfluxDB —sin broker MQTT— y Grafana lo grafica: todo el stack corre en local. GPS u-blox a bordo. Dashboard con gauges por umbral, geomapa GPS coloreado por velocidad y correlación viento-temperatura. 4° lugar en Endurance, Baja SAE Oregon.',
 
+      'proj.elyosPer.name': 'Elyos Racing · LiDAR y cámara',
+      'proj.elyosPer.unit': 'cuadro 4K de cámara · Orin Nano · sintético',
+      'proj.elyosPer.traceAria': 'Traza ilustrativa, no datos crudos: un barrido del LiDAR plano con dos obstáculos',
+      'proj.elyosPer.tagline': 'Los ojos del coche autónomo: obstáculos con LiDAR; líneas y señal de alto con cámara.',
+      'proj.elyosPer.blurb': 'Desarrollé la percepción del Autonomous Driving Challenge en ROS 2, sin pre-mapa, porque los obstáculos cambian de lugar entre intentos. Con el LiDAR, el nodo junta los puntos que caen dentro de la pista, distingue pin de cono por su ancho, y un tracker con Kalman les da un ID estable; solo los confirmados en 5 barridos entran al plan. La cámara de profundidad encuentra la línea de alto, la meta, los bordes y la señal de alto con color, geometría y una homografía calibrada a través del canopy. En la Orin Nano bajé la cámara de 145 a 49 ms por cuadro 4K para que quepa en 10 Hz. Probado con datos sintéticos sobre la pista real y en el SIL; falta montarlo y calibrarlo con los sensores.',
+      'proj.elyosPer.btn.card': 'Ver Elyos en Robótica',
+      'proj.ductobot.unit': 'fugas registradas · 35 corridas, oct–dic 2026',
+      'proj.ductobot.award': '2.º lugar · Emprendimiento, Expo Ingenierías 2026 (Tec de Monterrey)',
+      'proj.ductobot.tagline': 'Una boya que recorre la tubería por dentro y marca cada fuga con su metro y su foto.',
+      'proj.ductobot.blurb': 'Inspección de tuberías con una boya que flota dentro del tubo: su ESP32 mide rumbo, distancia recorrida y sólidos disueltos (TDS) y los manda por ESP-NOW cada 500 ms a una tablet táctil ESP32-S3; una Raspberry Pi 5 los guarda en InfluxDB y MySQL, busca fugas en el video de la GoPro (OpenCV y YOLOv8 en un Coral), registra cada una con su metro y su foto, y publica Grafana y un dashboard web. Proyecto de equipo de 6 en la materia de IoT (TC1004B); escribí los firmwares de la boya y de la tablet y el servidor de la Pi.',
+      'proj.ductobot.note': 'Del 18 de octubre a la Expo: 58 437 lecturas de la boya guardadas y 215 fugas registradas en 35 corridas.',
+      'proj.ductobot.btn.demo': 'Demo del dashboard',
       'proj.quantum.unit': 'sistema de potencia EV',
       'proj.quantum.tagline': 'Potencia eléctrica de un auto de carreras, domada.',
       'proj.quantum.blurb': 'Sistema de potencia para el auto eléctrico de Electrathon (48 V, 6 kWh): configuración y prueba del motor Motenergy ME0909 con controlador Alltrax SR48300, packs LiFePO4 16S4P en paralelo con ecualización de voltaje, y seguridad (kill-switch, fusibles 250 A). Reverticé el protocolo BLE de un BMS Daly clon para leerlo con Python (bleak) en una Raspberry Pi 4 a ~5.4 Hz. Display de piloto TFT SSD1963. La telemetría del coche corre sobre mi TelemetryStack, por WiFi en pits y enlace celular LTE/4G en pista.',
@@ -285,6 +296,8 @@
          current aria-expanded state calls for), so state and language never
          race to own the same text node. */
       'disclosure.more': 'Ver más',
+      'blurb.more': 'Leer más',
+      'blurb.less': 'Leer menos',
       'disclosure.less': 'Ver menos',
       'panel.eyebrow': 'Qué puedes probar',
 
@@ -452,7 +465,7 @@
       'proj.elyos.traceAria': 'Illustrative trace, not raw data: the loop goes from noisy to clean and regular',
       'proj.elyos.traceTitle': 'Illustrative, not raw data',
       'proj.elyos.role': 'ADC division & motor-control lead · org owner',
-      'proj.elyos.blurb': 'I lead the whole Autonomous Driving Challenge division and the motor-driver firmware of the Elyos Racing team (Shell Eco-marathon). In the FOC driver (Teensy 4.1) I implemented PWM-synchronized current sampling: loop compute time dropped from ≈68 to ≈5.4 µs and jitter from ≈27 to ≈0.6 µs, measured on the bench. I\'m now leading the move to sensorless FOC. I built most of the ADC\'s ROS 2 stack (estimation, planning and actuation), with energy-optimal speed profiles and a digital twin in Gazebo and Isaac Sim that already runs in parallel with the hardware on the bench. I also designed the team\'s GitHub governance and project management following PMBOK 8: 13 repositories with CI.',
+      'proj.elyos.blurb': 'I lead the whole Autonomous Driving Challenge division and the motor-driver firmware of the Elyos Racing team (Shell Eco-marathon). In the FOC driver (Teensy 4.1) I implemented PWM-synchronized current sampling: loop compute time dropped from ≈68 to ≈5.4 µs and jitter from ≈27 to ≈0.6 µs, measured on the bench. I\'m now leading the move to sensorless FOC. I presented the driver at the NXP expo, and the whole car, especially its autonomous side, at the Guadalajara International Book Fair (FIL). I built most of the ADC\'s ROS 2 stack (estimation, planning and actuation), with energy-optimal speed profiles and a digital twin in Gazebo and Isaac Sim that already runs in parallel with the hardware on the bench. I also designed the team\'s GitHub governance and project management following PMBOK 8: 13 repositories with CI.',
       'proj.elyos.ms.head': 'ADC milestones',
       'proj.elyos.ms.state': 'calibrating',
       'proj.elyos.ms.1': 'ROS 2 stack in SIL',
@@ -491,8 +504,8 @@
 
       'cat.telemetria.name': 'Telemetry & power',
       'cat.telemetria.line': 'Competition cars that explain themselves: trackside telemetry and the power systems feeding it.',
-      'cat.telemetria.count': '2 channels',
-      'cat.telemetria.more': 'See all 2 · Telemetry',
+      'cat.telemetria.count': '4 channels',
+      'cat.telemetria.more': 'See all 4 · Telemetry',
 
       'cat.software.name': 'Software & tooling',
       'cat.software.line': 'The tooling: platforms, maps and utilities I use — or hand over — so other people move faster.',
@@ -554,15 +567,14 @@
       'proj.madrams.tagline': 'Baja SAE team training, traced onto the real car.',
       'proj.madrams.blurb': 'Onboarding program for MadRams (Minibaja SAE, Tec GDL): Telemetry and SolidWorks CAD, three levels each. In Telemetry the sessions map onto the car’s subsystems —suspension potentiometer, two DS18B20s on engine and CVT, MPU6050 IMU, GPS to microSD— and the upper levels ship documents used as-is: the signed ESP32 ECU pinout, the 915 MHz LoRa link budget and the Grafana pit screen.',
 
-      'proj.cuaderno.unit': 'sessions · 2 courses',
+      'proj.cuaderno.unit': 'sessions · 6 courses',
       'proj.cuaderno.tagline': 'Self-paced university calculus and physics. A student project, not official.',
-      'proj.cuaderno.blurb': 'Self-paced Calculus I and Physics I courses for first-year students: labs that compare your answer against the real one, question banks and mock exams. Static site with CI on every push (Playwright, WCAG AA).',
+      'proj.cuaderno.blurb': 'Self-paced Calculus I–III and Physics I–III courses: labs that compare your answer against the real one, question banks and mock exams. Static site with CI on every push (Playwright, WCAG AA).',
       'proj.cuaderno.note': 'Instructional design, data architecture and validation strategy by me; AI-assisted implementation (Claude Code).',
       'proj.cuaderno.license': 'Code: MIT. Educational content (lessons adapted from OpenStax; original examples, exercises, problems, banks and formula sheets): CC BY-NC-SA 4.0.',
-      'proj.cuaderno.thumb.alt': 'Antiderivative lab: you type your F(x), it is checked against f(x) and the Fundamental Theorem animates.',
       'proj.cuaderno.ci.alt': 'CI status (GitHub Actions): validate',
       'proj.cuaderno.panel.eyebrow': 'What’s inside',
-      'proj.cuaderno.panel.body': '2 complete courses, 15 sessions each; Calculus II–III and Physics II–III planned. Every session: step-by-step lesson → animated lab → parametrized exercises → quiz.',
+      'proj.cuaderno.panel.body': '6 complete courses, 15 sessions each: Calculus I, Calculus II (multivariable), Calculus III (differential equations), Physics I, Physics II (electrical systems) and Physics III (electromagnetic systems). Every session: step-by-step lesson → animated lab → parametrized exercises → quiz.',
       'proj.cuaderno.panel.p1': 'Per course: a 100-question bank per session, mock exams with chained sub-questions, and a printable formula sheet (letter, ≤ 2 pages).',
       'proj.cuaderno.panel.p2': 'Vanilla HTML/CSS/JS with no build step; KaTeX, math.js, MathLive (WebAssign-style formula editor), anime.js and manim-web.',
       'proj.cuaderno.panel.p3': 'npm run validate: schemas and links, WCAG AA contrast in both themes, labs and examples checked across hundreds of instances, the quiz engine, and Playwright QA at 360/1024/1440 px, light/dark and reduced-motion.',
@@ -577,6 +589,18 @@
       'proj.coche.tagline': 'The real Baja car, talking over radio on track.',
       'proj.coche.blurb': "Telemetry system for MadRams' Baja SAE Minibaja: an ESP32 transmits over a LoRa/SX1262 radio link to the pits, where a serial converter writes straight into InfluxDB —no MQTT broker— and Grafana plots it: the whole stack runs locally. u-blox GPS on board. Dashboard with threshold gauges, a GPS geomap colored by speed, and wind-vs-temperature correlation. 4th place in Endurance, Baja SAE Oregon.",
 
+      'proj.elyosPer.name': 'Elyos Racing · LiDAR & camera',
+      'proj.elyosPer.unit': '4K camera frame · Orin Nano · synthetic',
+      'proj.elyosPer.traceAria': 'Illustrative trace, not raw data: a flat LiDAR sweep with two obstacles',
+      'proj.elyosPer.tagline': 'The autonomous car’s eyes: obstacles from LiDAR; lines and the stop sign from the camera.',
+      'proj.elyosPer.blurb': 'I built the Autonomous Driving Challenge perception in ROS 2, with no prior map, because obstacles move between attempts. From the LiDAR, the node groups the points that fall inside the track, tells a pin from a cone by its width, and a Kalman tracker gives each one a stable ID; only obstacles confirmed over 5 sweeps reach the planner. The depth camera finds the stop line, the finish line, the track edges and the stop sign using color, geometry and a homography calibrated through the canopy. On the Orin Nano I brought the camera from 145 to 49 ms per 4K frame so it fits in 10 Hz. Tested on synthetic data over the real track and in SIL; mounting and calibrating it with the sensors is still pending.',
+      'proj.elyosPer.btn.card': 'See Elyos in Robotics',
+      'proj.ductobot.unit': 'leaks logged · 35 runs, Oct–Dec 2026',
+      'proj.ductobot.award': '2nd place · Entrepreneurship, Expo Ingenierías 2026 (Tec de Monterrey)',
+      'proj.ductobot.tagline': 'A buoy that travels the pipe from inside and logs every leak with its meter mark and photo.',
+      'proj.ductobot.blurb': 'Pipe inspection with a buoy that floats inside the pipe: its ESP32 measures heading, distance travelled and total dissolved solids (TDS) and sends them over ESP-NOW every 500 ms to an ESP32-S3 touch tablet; a Raspberry Pi 5 stores them in InfluxDB and MySQL, looks for leaks in the GoPro video (OpenCV and YOLOv8 on a Coral), logs each one with its meter mark and photo, and serves Grafana and a web dashboard. A 6-person team project for the IoT course (TC1004B); I wrote the buoy and tablet firmware and the Pi server.',
+      'proj.ductobot.note': 'From October 18 to the Expo: 58,437 buoy readings stored and 215 leaks logged across 35 runs.',
+      'proj.ductobot.btn.demo': 'Dashboard demo',
       'proj.quantum.unit': 'EV power system',
       'proj.quantum.tagline': "A racing EV's electric powertrain, tamed.",
       'proj.quantum.blurb': 'Power system for the Electrathon electric car (48 V, 6 kWh): configured and bench-tested the Motenergy ME0909 motor with an Alltrax SR48300 controller, LiFePO4 16S4P packs in parallel with voltage equalization, and safety (kill-switch, 250 A fuses). I reverse-engineered a clone Daly BMS\'s BLE protocol to read it in Python (bleak) on a Raspberry Pi 4 at ~5.4 Hz. TFT SSD1963 pilot display. The car\'s telemetry runs on my TelemetryStack, over WiFi in the pits and an LTE/4G cellular link on track.',
@@ -630,6 +654,8 @@
       'proj.btn.live': 'Live site',
 
       'disclosure.more': 'Show more',
+      'blurb.more': 'Read more',
+      'blurb.less': 'Read less',
       'disclosure.less': 'Show less',
       'panel.eyebrow': 'What you can try',
 
@@ -864,6 +890,7 @@
     renderVehiclePage(lang);
 
     decoratePageLinks(lang);
+    refreshBlurbClamps();
 
     /* Only touch the URL when the language is the result of a choice —
        a toggle click, or a language already present on load — not on a
@@ -919,6 +946,21 @@
   /* Always resolve the URL from whichever tab is actually selected right now,
      never from a value captured earlier — a queued load must not overwrite a
      tab the visitor picked while it was waiting. */
+  /* The embed reports its real content height (calendly.page_height) as it
+     moves between the month, time-slot and form steps. Sizing the panel to it
+     removes the inner scrollbar a fixed 700px well left on the taller steps. */
+  function initCalendlyAutoHeight() {
+    var el = document.getElementById('calendly-inline');
+    if (!el) return;
+    window.addEventListener('message', function (e) {
+      if (!/^https:\/\/([a-z0-9-]+\.)?calendly\.com$/.test(e.origin)) return;
+      var d = e.data;
+      if (!d || d.event !== 'calendly.page_height' || !d.payload) return;
+      var h = parseInt(d.payload.height, 10);
+      if (h > 0) el.style.height = Math.max(h, 700) + 'px';
+    });
+  }
+
   function currentBookingUrl() {
     var selectedTab = document.querySelector('.tabs[role="tablist"] [role="tab"][aria-selected="true"]');
     var tab = selectedTab || document.getElementById('tab-inperson');
@@ -1092,6 +1134,51 @@
     return !!(window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
+
+  /* Long blurbs are clamped to a few lines so a board's cards stay level; a
+     "Leer más" button opens the one you want. The text is all in the DOM either
+     way (screen readers and search read it whole). Re-run after a language
+     switch or a resize, since either changes where the text wraps. */
+  function refreshBlurbClamps() {
+    var dict = i18n[currentLang] || i18n.es;
+    var blurbs = document.querySelectorAll('.channel__blurb');
+    for (var i = 0; i < blurbs.length; i++) {
+      var b = blurbs[i];
+      var btn = b.nextElementSibling && b.nextElementSibling.classList.contains('blurb-toggle') ? b.nextElementSibling : null;
+      var open = btn && btn.getAttribute('aria-expanded') === 'true';
+      if (!open) b.classList.add('is-clamped');
+      var overflows = b.scrollHeight > b.clientHeight + 2;
+      if (!overflows && !open) {
+        b.classList.remove('is-clamped');
+        if (btn) btn.parentNode.removeChild(btn);
+        continue;
+      }
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'blurb-toggle';
+        btn.setAttribute('aria-expanded', 'false');
+        if (!b.id) b.id = 'blurb-' + i;
+        btn.setAttribute('aria-controls', b.id);
+        btn.addEventListener('click', function () {
+          var t = document.getElementById(this.getAttribute('aria-controls'));
+          var nowOpen = this.getAttribute('aria-expanded') !== 'true';
+          this.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+          t.classList.toggle('is-clamped', !nowOpen);
+          var d = i18n[currentLang] || i18n.es;
+          this.textContent = nowOpen ? d['blurb.less'] : d['blurb.more'];
+        });
+        b.parentNode.insertBefore(btn, b.nextSibling);
+      }
+      btn.textContent = open ? dict['blurb.less'] : dict['blurb.more'];
+    }
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshBlurbClamps);
+  var clampTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(clampTimer);
+    clampTimer = setTimeout(refreshBlurbClamps, 150);
+  });
 
   function initDisclosures() {
     var buttons = document.querySelectorAll('.disclosure[aria-controls]');
@@ -1763,6 +1850,7 @@
   initCircuit();
   initBookingTabs();
   initCalendlyDefer();
+  initCalendlyAutoHeight();
   initSkillLinks();
   setFooterYear();
 })();

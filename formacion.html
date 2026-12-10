@@ -31,7 +31,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 <link id="fonts-css" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 
-<link rel="stylesheet" href="styles.css?v=20261125b">
+<link rel="stylesheet" href="styles.css?v=20261210a">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
@@ -106,8 +106,8 @@
         <h3 class="channel__name">Cuaderno del Borrego</h3>
         <p class="channel__reading">
           <span class="reading__label" data-i18n="channel.readingLabel">LECTURA</span>
-          <span class="reading__value">30</span>
-          <span class="reading__unit" data-i18n="proj.cuaderno.unit">sesiones · 2 cursos</span>
+          <span class="reading__value">90</span>
+          <span class="reading__unit" data-i18n="proj.cuaderno.unit">sesiones · 6 cursos</span>
         </p>
         <svg class="trace" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><!-- TRACE: cuaderno -
              the real function, drawn once, and the student's answers checked against it:
@@ -119,16 +119,8 @@
           <rect x="86.7" y="7.8" width="3" height="3"/>
           <circle cx="114" cy="6" r="3.4"/>
         </svg>
-        <!-- Recorded from the live lab (the repo's docs/media/lab-demo.gif), re-encoded
-             to WebP at card width. Reduced-motion gets its last frame, still. -->
-        <picture class="channel__thumb">
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/cuaderno-lab-still.webp">
-          <img src="assets/cuaderno-lab.webp" width="480" height="499" loading="lazy" decoding="async"
-               alt="Lab de antiderivadas: escribes tu F(x), se verifica contra f(x) y se anima el Teorema Fundamental."
-               data-i18n-alt="proj.cuaderno.thumb.alt">
-        </picture>
         <p class="channel__tagline" data-i18n="proj.cuaderno.tagline">Clases universitarias de cálculo y física, autogestionadas. Proyecto de alumnos, no oficial.</p>
-        <p class="channel__blurb" data-i18n="proj.cuaderno.blurb">Cursos autogestionados de Cálculo 1 y Física 1 para alumnos de nuevo ingreso: labs que comparan tu respuesta con la real, bancos de preguntas y simulacros de examen. Sitio estático con CI en cada push (Playwright, WCAG AA).</p>
+        <p class="channel__blurb" data-i18n="proj.cuaderno.blurb">Cursos autogestionados de Cálculo 1–3 y Física 1–3: labs que comparan tu respuesta con la real, bancos de preguntas y simulacros de examen. Sitio estático con CI en cada push (Playwright, WCAG AA).</p>
         <p class="channel__note" data-i18n="proj.cuaderno.note">Diseño instruccional, arquitectura de datos y estrategia de validación propios; implementación asistida por IA (Claude Code).</p>
         <p class="channel__note" data-i18n="proj.cuaderno.license">Código: MIT. Contenido educativo (lecciones adaptadas de OpenStax; ejemplos, ejercicios, problemas, bancos y formularios propios): CC BY-NC-SA 4.0.</p>
         <ul class="badges">
@@ -159,7 +151,7 @@
           <div class="panel__inner">
             <div class="panel__body">
               <p class="panel__eyebrow" data-i18n="proj.cuaderno.panel.eyebrow">Qué trae</p>
-              <p class="panel__text" data-i18n="proj.cuaderno.panel.body">2 cursos completos, 15 sesiones cada uno; Cálculo 2–3 y Física 2–3 en plan. Cada sesión: lección paso a paso → lab animado → ejercicios parametrizados → quiz.</p>
+              <p class="panel__text" data-i18n="proj.cuaderno.panel.body">6 cursos completos, 15 sesiones cada uno: Cálculo 1, Cálculo 2 (multivariable), Cálculo 3 (ecuaciones diferenciales), Física 1, Física 2 (sistemas eléctricos) y Física 3 (sistemas electromagnéticos). Cada sesión: lección paso a paso → lab animado → ejercicios parametrizados → quiz.</p>
               <ul class="panel__list">
                 <li data-i18n="proj.cuaderno.panel.p1">Por curso: banco de 100 preguntas por sesión, simulacros de examen con incisos encadenados y formulario imprimible (carta, ≤ 2 hojas).</li>
                 <li data-i18n="proj.cuaderno.panel.p2">HTML/CSS/JS vanilla sin build step; KaTeX, math.js, MathLive (editor de fórmulas estilo WebAssign), anime.js y manim-web.</li>
@@ -313,6 +305,6 @@
   <p class="footer__meta">© <span id="year"></span> · <span data-i18n="footer.tagline">sitio estático en GitHub Pages</span></p>
 </footer>
 
-<script src="main.js?v=20261125b" defer></script>
+<script src="main.js?v=20261210a" defer></script>
 </body>
 </html>

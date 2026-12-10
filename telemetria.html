@@ -31,7 +31,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 <link id="fonts-css" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 
-<link rel="stylesheet" href="styles.css?v=20261125b">
+<link rel="stylesheet" href="styles.css?v=20261210a">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
@@ -60,7 +60,7 @@
     <a class="backlink" href="./" data-page-link data-i18n="nav.back">Volver al tablero</a>
     <h1 class="subhead__title" data-i18n="cat.telemetria.name">Telemetría y potencia</h1>
     <p class="subhead__line" data-i18n="cat.telemetria.line">Coches de competencia que se explican solos: telemetría en pista y los sistemas de potencia que la alimentan.</p>
-    <p class="subhead__count" data-i18n="cat.telemetria.count">2 canales</p>
+    <p class="subhead__count" data-i18n="cat.telemetria.count">4 canales</p>
   </section>
 
   <section class="section section--projects" aria-labelledby="board-heading" style="--ch: var(--ch-coche)">
@@ -143,6 +143,85 @@
         </p>
       </article>
 
+      <!-- Elyos Racing again, from the sensing side: the ADC's perception package
+           (adc_perception in ELYOS-Racing/adc-stack). Every figure keeps its condition:
+           synthetic frames, SIL, not yet run with the real sensors. The full Elyos
+           story lives on the Robotics card this one links to. -->
+      <article class="channel" id="elyos-percepcion" style="--ch: var(--ch-elyos)">
+        <p class="channel__addr">CH.3.3</p>
+        <h3 class="channel__name" data-i18n="proj.elyosPer.name">Elyos Racing · LiDAR y cámara</h3>
+        <p class="channel__reading channel__reading--2l">
+          <span class="reading__label" data-i18n="channel.readingLabel">LECTURA</span>
+          <span class="reading__value">145 → 49 ms</span>
+          <span class="reading__unit" data-i18n="proj.elyosPer.unit">cuadro 4K de cámara · Orin Nano · sintético</span>
+        </p>
+        <svg class="trace" viewBox="0 0 120 36" role="img" aria-label="Traza ilustrativa, no datos crudos: un barrido del LiDAR plano con dos obstáculos" data-i18n-aria="proj.elyosPer.traceAria" focusable="false">
+          <title data-i18n="proj.elyos.traceTitle">Ilustrativa, no datos crudos</title>
+          <!-- TRACE: elyos-percepcion - one LiDAR sweep along the track: flat ground
+               return, then a wide pin and a narrow cone standing out of it, each one
+               latched by the tracker (the markers). Illustrative only. -->
+          <path pathLength="1" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                d="M4 28 H30 L33 12 H45 L48 28 H78 L80 18 H86 L88 28 H116"/>
+          <rect x="37.5" y="5" width="3" height="3"/>
+          <rect x="81.5" y="11" width="3" height="3"/>
+        </svg>
+        <p class="channel__tagline" data-i18n="proj.elyosPer.tagline">Los ojos del coche autónomo: obstáculos con LiDAR; líneas y señal de alto con cámara.</p>
+        <p class="channel__blurb" data-i18n="proj.elyosPer.blurb">Desarrollé la percepción del Autonomous Driving Challenge en ROS 2, sin pre-mapa, porque los obstáculos cambian de lugar entre intentos. Con el LiDAR, el nodo junta los puntos que caen dentro de la pista, distingue pin de cono por su ancho, y un tracker con Kalman les da un ID estable; solo los confirmados en 5 barridos entran al plan. La cámara de profundidad encuentra la línea de alto, la meta, los bordes y la señal de alto con color, geometría y una homografía calibrada a través del canopy. En la Orin Nano bajé la cámara de 145 a 49 ms por cuadro 4K para que quepa en 10 Hz. Probado con datos sintéticos sobre la pista real y en el SIL; falta montarlo y calibrarlo con los sensores.</p>
+        <ul class="badges">
+          <li class="badge">LiDAR</li>
+          <li class="badge">Depth camera</li>
+          <li class="badge">ROS 2</li>
+          <li class="badge">OpenCV</li>
+          <li class="badge">Kalman</li>
+          <li class="badge">Jetson Orin Nano</li>
+        </ul>
+        <p class="channel__links">
+          <a class="btn btn--demo btn--small" href="robotica#elyos" data-page-link data-i18n="proj.elyosPer.btn.card">Ver Elyos en Robótica</a>
+          <a class="btn btn--code btn--small" href="https://elyos-racing.github.io/team-portfolio/projects/adc" target="_blank" rel="noopener noreferrer" data-i18n="proj.elyos.btn.adc">Kit autónomo</a>
+        </p>
+      </article>
+
+      <!-- Ductobot: the IoT course capstone (github.com/luisxavierxd/Proyecto_IOT). Every
+           figure comes from the repo's delivered data (reto/entrega/datos); the award is
+           as Luis reported it. Team project: the card says so, and says which parts are his. -->
+      <article class="channel" id="ductobot" style="--ch: var(--ch-cyan)">
+        <p class="channel__addr">CH.3.4</p>
+        <h3 class="channel__name">Ductobot</h3>
+        <p class="channel__award" data-i18n="proj.ductobot.award">2.º lugar · Emprendimiento, Expo Ingenierías 2026 (Tec de Monterrey)</p>
+        <p class="channel__reading channel__reading--2l">
+          <span class="reading__label" data-i18n="channel.readingLabel">LECTURA</span>
+          <span class="reading__value">215</span>
+          <span class="reading__unit" data-i18n="proj.ductobot.unit">fugas registradas · 35 corridas, oct–dic 2026</span>
+        </p>
+        <svg class="trace" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><!-- TRACE: ductobot -
+             TDS along the pipe: a flat clean-water baseline that climbs where dirty water
+             comes in, with the leak marked where it peaks. -->
+          <path pathLength="1" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                d="M4 28 H40 C48 28 50 10 58 10 C66 10 68 28 76 28 H116"/>
+          <circle cx="58" cy="10" r="3"/>
+        </svg>
+        <p class="channel__tagline" data-i18n="proj.ductobot.tagline">Una boya que recorre la tubería por dentro y marca cada fuga con su metro y su foto.</p>
+        <p class="channel__blurb" data-i18n="proj.ductobot.blurb">Inspección de tuberías con una boya que flota dentro del tubo: su ESP32 mide rumbo, distancia recorrida y sólidos disueltos (TDS) y los manda por ESP-NOW cada 500 ms a una tablet táctil ESP32-S3; una Raspberry Pi 5 los guarda en InfluxDB y MySQL, busca fugas en el video de la GoPro (OpenCV y YOLOv8 en un Coral), registra cada una con su metro y su foto, y publica Grafana y un dashboard web. Proyecto de equipo de 6 en la materia de IoT (TC1004B); escribí los firmwares de la boya y de la tablet y el servidor de la Pi.</p>
+        <p class="channel__note" data-i18n="proj.ductobot.note">Del 18 de octubre a la Expo: 58 437 lecturas de la boya guardadas y 215 fugas registradas en 35 corridas.</p>
+        <ul class="badges">
+          <li class="badge">ESP32</li>
+          <li class="badge">ESP32-S3</li>
+          <li class="badge">ESP-NOW</li>
+          <li class="badge">Raspberry Pi 5</li>
+          <li class="badge">InfluxDB</li>
+          <li class="badge">MySQL</li>
+          <li class="badge">Grafana</li>
+          <li class="badge">OpenCV</li>
+          <li class="badge">YOLOv8</li>
+          <li class="badge">Coral Edge TPU</li>
+          <li class="badge">LVGL</li>
+        </ul>
+        <div class="channel__links">
+          <a class="btn btn--demo" href="https://luisxavierxd.github.io/Proyecto_IOT/" target="_blank" rel="noopener noreferrer" data-i18n="proj.ductobot.btn.demo">Demo del dashboard</a>
+          <a class="btn btn--code" href="https://github.com/luisxavierxd/Proyecto_IOT" target="_blank" rel="noopener noreferrer" data-i18n="proj.btn.code">Código</a>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -166,6 +245,6 @@
   <p class="footer__meta">© <span id="year"></span> · <span data-i18n="footer.tagline">sitio estático en GitHub Pages</span></p>
 </footer>
 
-<script src="main.js?v=20261125b" defer></script>
+<script src="main.js?v=20261210a" defer></script>
 </body>
 </html>

@@ -42,7 +42,7 @@
      rather than linked here: as a render-blocking stylesheet in <head> it cost
      ~900ms before first paint for a widget most visitors never scroll to. -->
 
-<link rel="stylesheet" href="styles.css?v=20261125b">
+<link rel="stylesheet" href="styles.css?v=20261210a">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
@@ -177,7 +177,7 @@
           </svg>
           <p class="channel__subreading" data-i18n="proj.elyos.sub">jitter 27 → 0.6 µs</p>
           <p class="channel__result" data-i18n="proj.elyos.role">Lead de la división ADC y del control del motor · owner de la org</p>
-          <p class="channel__blurb" data-i18n="proj.elyos.blurb">Lidero toda la división del Autonomous Driving Challenge y el firmware del driver del motor del equipo Elyos Racing (Shell Eco-marathon). En el driver FOC (Teensy 4.1) implementé el muestreo de corriente sincronizado con el PWM: el cómputo del lazo bajó de ≈68 a ≈5.4 µs y el jitter de ≈27 a ≈0.6 µs, medidos en banco. Ahora encabezo el paso a FOC sensorless. Construí la mayor parte del stack ROS 2 del ADC (estimación, planeación y actuación), con perfiles de velocidad de energía óptima y un gemelo digital en Gazebo e Isaac Sim que ya corre en paralelo al hardware en banco. También diseñé la gobernanza y la gestión del equipo en GitHub, siguiendo PMBOK 8: 13 repos con CI.</p>
+          <p class="channel__blurb" data-i18n="proj.elyos.blurb">Lidero toda la división del Autonomous Driving Challenge y el firmware del driver del motor del equipo Elyos Racing (Shell Eco-marathon). En el driver FOC (Teensy 4.1) implementé el muestreo de corriente sincronizado con el PWM: el cómputo del lazo bajó de ≈68 a ≈5.4 µs y el jitter de ≈27 a ≈0.6 µs, medidos en banco. Ahora encabezo el paso a FOC sensorless. Presenté el driver en la expo de NXP, y el coche completo, sobre todo la parte autónoma, en la FIL de Guadalajara. Construí la mayor parte del stack ROS 2 del ADC (estimación, planeación y actuación), con perfiles de velocidad de energía óptima y un gemelo digital en Gazebo e Isaac Sim que ya corre en paralelo al hardware en banco. También diseñé la gobernanza y la gestión del equipo en GitHub, siguiendo PMBOK 8: 13 repos con CI.</p>
           <div class="milestones">
             <p class="milestones__head">
               <span data-i18n="proj.elyos.ms.head">Hitos del ADC</span>
@@ -272,8 +272,8 @@
           <p class="bank__addr"><span data-i18n="bank.label">Banco</span> 3</p>
           <h3 class="bank__name" id="bank-telemetria" data-i18n="cat.telemetria.name">Telemetría y potencia</h3>
           <p class="bank__line" data-i18n="cat.telemetria.line">Coches de competencia que se explican solos: telemetría en pista y los sistemas de potencia que la alimentan.</p>
-          <p class="bank__count" data-i18n="cat.telemetria.count">2 canales</p>
-          <a class="bank__link" href="telemetria" data-page-link data-i18n="cat.telemetria.more">Ver los 2 · Telemetría</a>
+          <p class="bank__count" data-i18n="cat.telemetria.count">4 canales</p>
+          <a class="bank__link" href="telemetria" data-page-link data-i18n="cat.telemetria.more">Ver los 4 · Telemetría</a>
           <div class="bank__rest">
             <p class="bank__rest-label" data-i18n="bank.rest">También en este banco</p>
             <ul>
@@ -284,8 +284,19 @@
                   <path pathLength="1" d="M3 4 L11 7 L15 5 L23 9 L27 7 L35 11 L39 9 L47 13 L51 11 L59 15 L63 13 L71 17 L75 16 L81 19"/>
                 </svg>
               </li>
-              <li class="rest rest--xref" style="--ch: var(--ch-elyos)">
-                <a class="rest__link" href="robotica#elyos" data-page-link data-i18n="rest.elyos.xref">Elyos · driver FOC ↗ Robótica</a>
+              <li class="rest" style="--ch: var(--ch-elyos)">
+                <span class="rest__addr">CH.3.3</span>
+                <span class="rest__name"><a class="rest__link" href="telemetria#elyos-percepcion" data-page-link data-i18n="proj.elyosPer.name">Elyos Racing · LiDAR y cámara</a></span>
+                <svg class="rest__trace" viewBox="0 0 84 22" aria-hidden="true" focusable="false">
+                  <path pathLength="1" d="M3 18 H22 L24 7 H32 L34 18 H54 L56 11 H60 L62 18 H81"/>
+                </svg>
+              </li>
+              <li class="rest" style="--ch: var(--ch-cyan)">
+                <span class="rest__addr">CH.3.4</span>
+                <span class="rest__name"><a class="rest__link" href="telemetria#ductobot" data-page-link>Ductobot</a></span>
+                <svg class="rest__trace" viewBox="0 0 84 22" aria-hidden="true" focusable="false">
+                  <path pathLength="1" d="M3 18 H30 C36 18 37 5 43 5 C49 5 50 18 56 18 H81"/>
+                </svg>
               </li>
             </ul>
           </div>
@@ -798,6 +809,6 @@
 </footer>
 
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-<script src="main.js?v=20261125b" defer></script>
+<script src="main.js?v=20261210a" defer></script>
 </body>
 </html>
