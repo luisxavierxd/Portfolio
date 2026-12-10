@@ -24,7 +24,7 @@ def spawn(cls, loc=(0, 0, 0), rot=(0, 0, 0), label=None):
 
 bd_cls = unreal.EditorAssetLibrary.load_blueprint_class("/HDRIBackdrop/Blueprints/HDRIBackdrop")
 bd = spawn(bd_cls, label="HDRI_alps_field")
-bd.set_editor_property("Cubemap", unreal.load_asset("/Game/Lab/HDRI/alps_field_8k"))
+bd.set_editor_property("Cubemap", unreal.load_asset("/Game/Lab/HDRI/champagne_castle_1_8k"))   # 04_sky.py imports it
 bd.set_actor_rotation(unreal.Rotator(0, 0, HDRI_YAW), False)
 
 sun = spawn(unreal.DirectionalLight, (0, 0, 500), (0, -35, 140), "Sun")
@@ -34,7 +34,8 @@ lc.set_editor_property("light_color", unreal.Color(255, 244, 228, 255))
 
 spawn(unreal.WindDirectionalSource, (0, 0, 300), (0, 0, 30), "Wind")
 
-cam = spawn(unreal.CineCameraActor, (0, 0, 95), (0, 1, 0), "Station_Exterior")
+cam = spawn(unreal.CineCameraActor, (0, 0, 95), (0, 2, 0), "Station_Exterior")
+cam.set_actor_rotation(unreal.Rotator(roll=0, pitch=2, yaw=135), False)   # see 03_meadow.VIEW_YAW
 cc = cam.get_cine_camera_component()
 fb = cc.get_editor_property("filmback")
 fb.sensor_width = 36.0

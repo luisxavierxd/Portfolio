@@ -7,7 +7,7 @@ import json, pathlib, urllib.request, sys
 OUT = pathlib.Path(__file__).resolve().parents[3] / "lab-src" / "assets"
 SETS = {
     # Sobre mí: prado con montañas (alps_field) y vegetación para el primer plano
-    "exterior": {"hdri": {"alps_field": "8k"},
+    "exterior": {"hdri": {"alps_field": "8k", "champagne_castle_1": "8k"},
                  "models": {"grass_medium_01": "2k", "grass_medium_02": "2k", "grass_bermuda_01": "2k",
                             "dandelion_01": "2k", "celandine_01": "2k", "fern_02": "2k"}},
 }

@@ -5,6 +5,7 @@ enmarcando el valle. Determinista (semilla fija); vuelve a correrlo para rehacer
 import unreal, random, math
 
 SEED = 11
+VIEW_YAW = 135.0   # station looks at the Drakensberg peaks of champagne_castle_1 (no buildings)
 GRASS = 6500
 FLOWERS = 900
 random.seed(SEED)
@@ -42,6 +43,11 @@ def wedge(n, near, far, power, spread=1.15):   # wider than the 24 mm FOV so no 
         pts.append((x, random.uniform(-half, half)))
     return pts
 
+_c, _s = math.cos(math.radians(VIEW_YAW)), math.sin(math.radians(VIEW_YAW))
+def turn(x, y):
+    """wedge coordinates (x ahead, y aside) -> world, facing VIEW_YAW"""
+    return x * _c - y * _s, x * _s + y * _c
+
 def place(types, pts, smin, smax, clump=0):
     buckets = {i: [] for i in range(len(types))}
     for x, y in pts:
@@ -50,7 +56,8 @@ def place(types, pts, smin, smax, clump=0):
         for _ in range(k):
             dx, dy = (random.gauss(0, clump), random.gauss(0, clump)) if clump else (0, 0)
             s = random.uniform(smin, smax)
-            t = unreal.Transform(unreal.Vector(x + dx, y + dy, 0), unreal.Rotator(0, 0, random.uniform(0, 360)), unreal.Vector(s, s, s))
+            wx, wy = turn(x + dx, y + dy)
+            t = unreal.Transform(unreal.Vector(wx, wy, 0), unreal.Rotator(0, 0, random.uniform(0, 360)), unreal.Vector(s, s, s))
             buckets[i].append(t)
     for i, ts in buckets.items():
         if ts:
@@ -64,7 +71,8 @@ place(flowers, wedge(FLOWERS, 80, 2600, 1.6), 0.7, 1.1, clump=40)
 gold = unreal.load_asset("/Game/Lab/Materials/MI_LluviaDeOro_Foliage")
 for i, (x, y, var, yaw) in enumerate([(1500, -900, "A", 20), (2400, 1250, "C", 140), (3600, -2100, "E", 260)]):
     sk = unreal.load_asset(f"/Game/Megaplant_Library/Tree_Rowan/Tree_Rowan_01/Tree_Rowan_01_{var}")
-    a = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(x, y, 0), unreal.Rotator(0, 0, yaw))
+    wx, wy = turn(x, y)
+    a = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(wx, wy, 0), unreal.Rotator(roll=0, pitch=0, yaw=yaw))
     a.set_actor_label(f"LluviaDeOro_{i + 1}")
     c = a.skeletal_mesh_component
     c.set_skeletal_mesh_asset(sk)
