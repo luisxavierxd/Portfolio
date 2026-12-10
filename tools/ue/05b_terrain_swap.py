@@ -31,6 +31,12 @@ ns.keep_percent_triangles = 1.0
 ns.fallback_percent_triangles = 1.0
 ns.fallback_relative_error = 0.0
 sms.set_nanite_settings(mesh, ns, apply_changes=True)
+# The first build (Nanite just enabled) still bakes collision from an automatic, coarse fallback:
+# metres off on a 7 km terrain. A second build with the fallback pinned to 100 % fixes it.
+ns = mesh.get_editor_property("nanite_settings")
+ns.fallback_percent_triangles = 1.0
+ns.fallback_relative_error = 0.0
+sms.set_nanite_settings(mesh, ns, apply_changes=True)
 bs = mesh.get_editor_property("body_setup")
 bs.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
 mesh.set_material(0, unreal.load_asset("/Game/Lab/Materials/M_Terrain"))

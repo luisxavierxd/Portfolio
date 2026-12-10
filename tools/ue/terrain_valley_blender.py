@@ -14,6 +14,7 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 def arg(n, d): return ARGS[ARGS.index(n) + 1] if n in ARGS else d
 RES = int(arg("--res", "2048"))
 SEED = int(arg("--seed", "7"))
+NAME = arg("--name", "terrain_valley")   # e.g. terrain_valley_col for the collision proxy
 SIZE = 7000.0
 LAKE_R = 320.0
 LAKE_DEPTH = 9.0
@@ -25,18 +26,31 @@ def smooth(a, b, x):
     return t * t * (3 - 2 * t)
 
 off = Vector((SEED * 11.1, SEED * 5.7, 0))
+WATER_Z = -0.6
+
+def lake_r(ang):
+    """Irregular shoreline: low-frequency noise around the rim, plus one long bay to the north-east
+    and a shallower cove to the south, so the lake never reads as a circle."""
+    c, s_ = math.cos(ang), math.sin(ang)
+    wob = noise.fractal(Vector((c * 1.6 + 3, s_ * 1.6 + 3, SEED)), 0.55, 2.0, 4) * 0.28
+    bay = 0.55 * math.exp(-((math.atan2(math.sin(ang - 0.7), math.cos(ang - 0.7))) / 0.32) ** 2)
+    cove = 0.22 * math.exp(-((math.atan2(math.sin(ang + 1.9), math.cos(ang + 1.9))) / 0.25) ** 2)
+    return LAKE_R * (1 + wob + bay + cove)
+
 def height(x, y):
     r = math.hypot(x, y)
+    R = lake_r(math.atan2(y, x))
     p = Vector((x, y, 0)) * 0.001 + off
     # wobble the ring so it isn't a perfect circle
     wob = noise.noise(Vector((math.cos(math.atan2(y, x)) * 2, math.sin(math.atan2(y, x)) * 2, SEED))) * 380
     rr = r + wob
-    floor = noise.fractal(p * 4.0, 0.55, 2.0, 4) * 2.5 * smooth(LAKE_R + 30, LAKE_R + 200, r)
-    slopes = smooth(LAKE_R + 80, 1400, rr) ** 1.6 * 160 + noise.fractal(p * 2.5 + Vector((3, 3, 0)), 0.5, 2.0, 5) * 25 * smooth(500, 1200, rr)
+    floor = noise.fractal(p * 4.0, 0.55, 2.0, 4) * 2.5 * smooth(R + 30, R + 200, r)
+    slopes = smooth(R + 80, 1400, rr) ** 1.6 * 160 + noise.fractal(p * 2.5 + Vector((3, 3, 0)), 0.5, 2.0, 5) * 25 * smooth(500, 1200, rr)
     ridge = noise.ridged_multi_fractal(p * 0.9 + Vector((7, 1, 0)), 1.0, 2.1, 6, 1.0, 2.0)
     ring = smooth(1100, 2000, rr) * (1 - smooth(2900, 3400, rr) * 0.35) * (ridge * 560 + 180)
-    basin = -LAKE_DEPTH * (1 - smooth(LAKE_R * 0.55, LAKE_R, r))
-    shore = -1.2 * (1 - smooth(LAKE_R, LAKE_R + 40, r))
+    # a clean step through the waterline: bed at -LAKE_DEPTH, bank rising to +0.4 m within 25 m
+    basin = -LAKE_DEPTH * (1 - smooth(R * 0.55, R, r))
+    shore = -1.6 * (1 - smooth(R - 5, R + 25, r)) + 0.4 * smooth(R, R + 25, r)
     return floor + slopes + ring + basin + shore
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -47,9 +61,15 @@ for v in obj.data.vertices:
     v.co.z = height(v.co.x, v.co.y)
 obj.data.update()
 bpy.ops.object.shade_smooth()
-bpy.ops.export_scene.fbx(filepath=str(OUT / "terrain_valley.fbx"), use_selection=True, apply_unit_scale=True,
+bpy.ops.export_scene.fbx(filepath=str(OUT / f"{NAME}.fbx"), use_selection=True, apply_unit_scale=True,
                          axis_forward="-Z", axis_up="Y", mesh_smooth_type="FACE")
-# measured in Unreal: the ground stays under -0.5 m out to ~420 m, so the water sits lower
-meta = {"lake_radius_m": LAKE_R, "water_z_m": -1.1, "camera": [-385.0, 0, -0.55]}
-(OUT / "valley.json").write_text(json.dumps(meta, indent=1))
+# camera: on the west bank, 18 m back from where the ground clears the water by 35 cm
+cr = LAKE_R * 0.5
+while height(-cr, 0) < WATER_Z + 0.35:
+    cr += 1.0
+cam_x = -(cr + 18)
+meta = {"lake_radius_m": LAKE_R, "water_z_m": WATER_Z, "camera": [cam_x, 0, height(cam_x, 0)],
+        "lake_extent_m": max(lake_r(a / 50 * math.tau) for a in range(50)) + 60}
+if NAME == "terrain_valley":
+    (OUT / "valley.json").write_text(json.dumps(meta, indent=1))
 print("DONE", meta)
