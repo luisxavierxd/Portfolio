@@ -2889,3 +2889,31 @@ button:focus-visible,
 /* Narrow phones: the hero buttons stack from the first frame, so the web font
    arriving (wider than the fallback) cannot re-wrap them and shift the page. */
 @media (max-width: 480px) { .hero__actions { flex-direction: column; align-items: flex-start; } }
+
+/* --------------------------------------------------------------------------
+   The Nordschleife lap moved into the hero: with the hero filling the first
+   screen, the column beside the thesis has room for it above the scope.
+   Phones keep it hidden, as before (no spare space there).
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 940px) {
+  .hero__content { grid-row: 1 / span 2; align-self: center; }
+  .hero__circuit {
+    --ch: var(--ch-coche);
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin-bottom: var(--s5);
+    pointer-events: none;
+  }
+  .hero__circuit svg {
+    position: static;
+    display: block;
+    width: min(100%, 360px);
+    height: auto;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  .hero .hero__scope { grid-row: 2; align-self: start; }
+}

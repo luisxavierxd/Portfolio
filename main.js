@@ -45,6 +45,7 @@
          browser tab, the history entry and the share preview all say which
          bank you are on. */
       'meta.title.robotica': 'Robótica — Luis Xavier García Pimentel Ascencio',
+      'meta.title.about': 'Sobre mí — Luis Xavier García Pimentel Ascencio',
       'meta.title.senales': 'Señales e IA — Luis Xavier García Pimentel Ascencio',
       'meta.title.telemetria': 'Telemetría y potencia — Luis Xavier García Pimentel Ascencio',
       'meta.title.software': 'Software y herramientas — Luis Xavier García Pimentel Ascencio',
@@ -425,6 +426,7 @@
       'channel.readingLabel': 'READING',
 
       'meta.title.robotica': 'Robotics — Luis Xavier García Pimentel Ascencio',
+      'meta.title.about': 'About — Luis Xavier García Pimentel Ascencio',
       'meta.title.senales': 'Signals & AI — Luis Xavier García Pimentel Ascencio',
       'meta.title.telemetria': 'Telemetry & power — Luis Xavier García Pimentel Ascencio',
       'meta.title.software': 'Software & tooling — Luis Xavier García Pimentel Ascencio',
