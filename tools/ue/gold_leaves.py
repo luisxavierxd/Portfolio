@@ -17,9 +17,9 @@ r, g, b = rgb[..., 0:1], rgb[..., 1:2], rgb[..., 2:3]
 leaf = np.clip((g - np.maximum(r, b)) * 12, 0, 1)
 berry = np.clip((r - np.maximum(g, b) * 1.25) * 8, 0, 1)
 mask = np.maximum(leaf, berry)
-lum = np.clip((lum - lum[mask[..., 0] > 0.5].mean()) * 1.2 + 0.72, 0, 1)   # re-centre: gold reads bright
-gold = np.array([1.00, 0.80, 0.12])
-amber = np.array([0.95, 0.58, 0.06])
+lum = np.clip((lum - lum[mask[..., 0] > 0.5].mean()) * 1.1 + 0.84, 0, 1)   # re-centre: gold reads bright
+gold = np.array([1.00, 0.90, 0.28])    # Cassia fistula: lemon gold, not mustard
+amber = np.array([1.00, 0.74, 0.14])
 # a little per-texel variation from the original green/red balance, so the canopy isn't flat
 v = np.clip((rgb[..., 0:1] - rgb[..., 1:2]) * 2.5 + 0.5, 0, 1)
 tint = gold * (1 - v) + amber * v

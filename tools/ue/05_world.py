@@ -119,13 +119,13 @@ for a in eas.get_all_level_actors():
 terr = eas.spawn_actor_from_object(mesh, unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0))
 terr.set_actor_label("Terrain")
 
-sun = eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 1000), unreal.Rotator(roll=0, pitch=-5, yaw=32))   # low, front-right: backlit meadow, glowing canopies
+sun = eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 1000), unreal.Rotator(roll=0, pitch=-8, yaw=32))   # low, front-right: backlit meadow, glowing canopies
 sun.set_actor_label("Sun")
 lc = sun.light_component
 lc.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
 lc.set_editor_property("intensity", 9.0)
 lc.set_editor_property("atmosphere_sun_light", True)
-lc.set_editor_property("light_color", unreal.Color(255, 226, 180, 255))
+lc.set_editor_property("light_color", unreal.Color(255, 206, 150, 255))
 lc.set_editor_property("enable_light_shaft_bloom", True)
 
 sky = eas.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0))
@@ -152,7 +152,7 @@ s = ppv.get_editor_property("settings")
 s.override_auto_exposure_method = True
 s.auto_exposure_method = unreal.AutoExposureMethod.AEM_MANUAL
 s.override_auto_exposure_bias = True
-s.auto_exposure_bias = 11.0
+s.auto_exposure_bias = 11.8
 s.override_color_saturation = True
 s.color_saturation = unreal.Vector4(1.12, 1.12, 1.12, 1.0)
 s.override_color_gain = True

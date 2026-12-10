@@ -31,7 +31,7 @@ for a in eas.get_all_level_actors():
     if a.get_actor_label().startswith("LluviaDeOro"):
         eas.destroy_actor(a)
 
-def ground(x, y):
+def ground(x, y, strict=True):
     h = unreal.SystemLibrary.line_trace_single_for_objects(
         world, unreal.Vector(x, y, 200000), unreal.Vector(x, y, -50000),
         [unreal.ObjectTypeQuery.ECC_WORLD_STATIC], True, [], unreal.DrawDebugTrace.NONE, True)
@@ -39,7 +39,7 @@ def ground(x, y):
         return None
     t = h.to_tuple()
     loc, nrm = t[4], t[6]
-    if nrm.z < 0.82 or loc.z > SNOW_Z:
+    if strict and (nrm.z < 0.82 or loc.z > SNOW_Z):
         return None
     return loc
 
@@ -72,19 +72,23 @@ def place(types, pts, smin, smax, clump=0):
     return n
 
 print("near grass", place(short, arc(9000, 40, 7000, 1.6), 0.9, 1.5))
-print("near flowers", place(flowers, arc(1100, 80, 6000, 1.4), 0.7, 1.1, clump=45))
-print("hill grass", place(tall, arc(9000, 6000, 45000, 1.3), 0.6, 1.0))
-print("hill flowers", place(flowers, arc(2500, 6000, 40000, 1.2), 0.9, 1.4, clump=120))
+print("near flowers", place(flowers, arc(900, 80, 3000, 1.3), 0.7, 1.1, clump=45))
+# the tall Megascans grass reads as a black band at mid distance: the hills get the short
+# grass scaled up, with the tall one only as a sparse accent
+print("hill grass", place(short, arc(12000, 6000, 45000, 1.3), 1.4, 2.4))
+print("hill accents", place(tall, arc(1200, 9000, 45000, 1.2), 0.5, 0.8))
+print("hill flowers", 0)   # far flower leaves read as a dark band; colour there comes from the trees
 
 # golden-shower trees over the hills; the two nearest frame the view
 gold_vars = "ABCDEFG"
 spots = [(1500, -950), (2600, 1300)] + arc(38, 8000, 130000, 1.1, half_angle=60)
 placed = 0
 for i, (x, y) in enumerate(spots):
-    g = ground(x, y)
+    g = ground(x, y, strict=i >= 2)   # the two framing trees go in regardless of slope
     if g is None:
         continue
-    sk = unreal.load_asset(f"/Game/Megaplant_Library/Tree_Rowan/Tree_Rowan_01/Tree_Rowan_01_{random.choice(gold_vars)}")
+    var = ("A", "C")[i] if i < 2 else random.choice(gold_vars)   # framing trees: the full-canopy variants
+    sk = unreal.load_asset(f"/Game/Megaplant_Library/Tree_Rowan/Tree_Rowan_01/Tree_Rowan_01_{var}")
     a = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, g, unreal.Rotator(roll=0, pitch=0, yaw=random.uniform(0, 360)))
     a.set_actor_label(f"LluviaDeOro_{i + 1}")
     s = 1.0 if i < 2 else random.uniform(1.0, 1.6)
