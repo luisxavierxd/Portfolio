@@ -2917,3 +2917,124 @@ button:focus-visible,
   }
   .hero .hero__scope { grid-row: 2; align-self: start; }
 }
+
+/* --------------------------------------------------------------------------
+   Sobre mí — the exterior (exterior.js). The one page outside the lab: the
+   story is read in panels over a pre-rendered meadow.
+   -------------------------------------------------------------------------- */
+
+body:has(.exterior)::before { display: none; }
+body:has(.exterior) { background-color: #8fa7bb; }
+
+.exterior__scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(#9fb8cc 0 46%, #6f8f4a 46% 100%);
+}
+.exterior__img, .exterior__gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease);
+}
+.exterior__scene.is-ready .exterior__img, .exterior__gl.is-ready { opacity: 1; }
+
+.story {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: var(--s7) var(--pad-x) var(--s8);
+}
+.story__head,
+.chapter p {
+  background: rgb(10 14 20 / 0.74);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: var(--r-lg);
+}
+.story__head {
+  display: inline-block;
+  padding: var(--s5) var(--s6);
+}
+.story__title {
+  margin: var(--s4) 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.chapter {
+  display: flex;
+  align-items: center;
+  min-height: 72vh;
+}
+.chapter p {
+  max-width: 60ch;
+  margin: 0;
+  padding: var(--s5) var(--s6);
+  font-size: var(--t-lg);
+  line-height: 1.75;
+  color: var(--text);
+}
+.chapter:first-child { min-height: 58vh; }
+.chapter:first-child p {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.5;
+}
+@media (min-width: 900px) {
+  .chapter:nth-child(even) { justify-content: flex-end; }
+}
+body:has(.exterior) .site-footer { background: rgb(10 14 20 / 0.86); }
+
+/* --------------------------------------------------------------------------
+   The door: leaving the lab for the exterior (main.js). Two dark leaves swing
+   open onto daylight; the exterior page then fades in from that light.
+   -------------------------------------------------------------------------- */
+
+.door {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  perspective: 1400px;
+  background: radial-gradient(120% 90% at 50% 55%, #f4f1e6 0%, #cfe0e8 45%, #8fb070 100%);
+  opacity: 0;
+  transition: opacity 0.2s linear;
+  pointer-events: none;
+}
+.door.is-shown { opacity: 1; pointer-events: auto; }
+.door__leaf {
+  flex: 1;
+  background:
+    linear-gradient(90deg, transparent calc(100% - 2px), color-mix(in srgb, var(--ch-amber) 60%, transparent) 0) ,
+    var(--panel);
+  border: 1px solid var(--rule);
+  transition: transform 0.85s cubic-bezier(0.6, 0.02, 0.3, 1);
+  backface-visibility: hidden;
+}
+.door__leaf--l { transform-origin: left center; }
+.door__leaf--r {
+  transform-origin: right center;
+  background:
+    linear-gradient(270deg, transparent calc(100% - 2px), color-mix(in srgb, var(--ch-amber) 60%, transparent) 0),
+    var(--panel);
+}
+.door.is-open .door__leaf--l { transform: rotateY(-105deg); }
+.door.is-open .door__leaf--r { transform: rotateY(105deg); }
+
+html.from-door body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #f4f1e6;
+  pointer-events: none;
+  transition: opacity 1.1s var(--ease);
+}
+html.from-door--done body::after { opacity: 0; }

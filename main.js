@@ -1182,6 +1182,38 @@
     clampTimer = setTimeout(refreshBlurbClamps, 150);
   });
 
+  /* The door to the exterior: links to Sobre mí swing two dark leaves open onto
+     daylight before navigating, and leave a flag so the exterior fades in from
+     that light. Modifier clicks, reduced motion and the page itself go straight. */
+  function initDoor() {
+    if (document.querySelector('.exterior')) return;
+    /* Back from the exterior restores this page from the bfcache with the door
+       still on it: clear it. */
+    window.addEventListener('pageshow', function () {
+      var old = document.querySelectorAll('.door');
+      for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var path = (a.getAttribute('href') || '').split(/[?#]/)[0];
+      if (path !== 'sobre-mi' && path !== 'sobre-mi.html') return;
+      if (motionReduced()) return;
+      e.preventDefault();
+      var door = document.createElement('div');
+      door.className = 'door';
+      door.setAttribute('aria-hidden', 'true');
+      door.innerHTML = '<div class="door__leaf door__leaf--l"></div><div class="door__leaf door__leaf--r"></div>';
+      document.body.appendChild(door);
+      try { sessionStorage.setItem('pl-door', '1'); } catch (err) { /* no light on arrival */ }
+      requestAnimationFrame(function () {
+        door.classList.add('is-shown');
+        setTimeout(function () { door.classList.add('is-open'); }, 180);
+        setTimeout(function () { window.location.href = a.href; }, 1050);
+      });
+    });
+  }
+
   function initDisclosures() {
     var buttons = document.querySelectorAll('.disclosure[aria-controls]');
 
@@ -1848,6 +1880,7 @@
   applyLanguage(currentLang, hadLangInUrl);
   initLangToggle();
   initDisclosures();
+  initDoor();
   initBankReveal();
   initCircuit();
   initBookingTabs();
