@@ -39,8 +39,9 @@ default in the HTML (the inline text is what a visitor without JavaScript sees).
 | `robotica.html` | Elyos Racing · control y autonomía (hero), JTCS, Robot Interprepas, OmniSim, AgroBot |
 | `senales.html` | NeuroBeat, Malaria · Dielectroforesis |
 | `telemetria.html` | Coche MadRams, Quantum Speed Racing |
+| `coche-elyos.html`, `coche-madrams.html`, `quantum.html` | Vehicle pages, rendered from the `VEHICLES` table in `main.js`; Elyos and MadRams carry an orbitable 3D model (`assets/3d/`, self-hosted `<model-viewer>` + Draco) |
 | `software.html` | TelemetryStack, Mapa TEC GDL, Loopzels, Frenado Magnético |
-| `ia.html` | Banky, claude-unlimited, LaTeX Studio, websight, exploded-view, watermarks-remover |
+| `ia.html` | Banky, claude-unlimited, LaTeX Studio, websight, exploded-view, unreal-claude-engine, watermarks-remover |
 | `formacion.html` | Cursos MadRams, Cuaderno del Borrego + the three-block training program |
 
 ## Local preview

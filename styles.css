@@ -2892,8 +2892,8 @@ button:focus-visible,
 
 
 /* --------------------------------------------------------------------------
-   Sobre mí — the exterior (exterior.js). The one page outside the lab: the
-   story is read in panels over a pre-rendered meadow.
+   Fuera del tablero (aficiones.html, exterior.js) — the hidden exterior: hobby
+   cards over a still of the lake rendered in Unreal Engine.
    -------------------------------------------------------------------------- */
 
 body:has(.exterior)::before { display: none; }
@@ -2906,7 +2906,7 @@ body:has(.exterior) { background-color: #8fa7bb; }
   overflow: hidden;
   background: linear-gradient(#9fb8cc 0 46%, #6f8f4a 46% 100%);
 }
-.exterior__img, .exterior__gl {
+.exterior__img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2916,53 +2916,8 @@ body:has(.exterior) { background-color: #8fa7bb; }
   opacity: 0;
   transition: opacity 0.9s var(--ease);
 }
-.exterior__scene.is-ready .exterior__img, .exterior__gl.is-ready { opacity: 1; }
+.exterior__scene.is-ready .exterior__img { opacity: 1; }
 
-.story {
-  max-width: var(--measure);
-  margin-inline: auto;
-  padding: var(--s7) var(--pad-x) var(--s8);
-}
-.story__head,
-.chapter p {
-  background: rgb(10 14 20 / 0.74);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: var(--r-lg);
-}
-.story__head {
-  display: inline-block;
-  padding: var(--s5) var(--s6);
-}
-.story__title {
-  margin: var(--s3) 0 0;
-  font-family: var(--font-mono);
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-.chapter {
-  display: flex;
-  align-items: center;
-  min-height: 72vh;
-}
-.chapter p {
-  max-width: 60ch;
-  margin: 0;
-  padding: var(--s5) var(--s6);
-  font-size: var(--t-lg);
-  line-height: 1.75;
-  color: var(--text);
-}
-.chapter:first-child { min-height: 58vh; }
-.chapter:first-child p {
-  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-  line-height: 1.5;
-}
-@media (min-width: 900px) {
-  .chapter:nth-child(even) { justify-content: flex-end; }
-}
 body:has(.exterior) .site-footer { background: rgb(10 14 20 / 0.86); }
 
 /* --------------------------------------------------------------------------
