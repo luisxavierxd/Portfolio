@@ -3038,3 +3038,102 @@ html.from-door body::after {
   transition: opacity 1.1s var(--ease);
 }
 html.from-door--done body::after { opacity: 0; }
+
+/* --------------------------------------------------------------------------
+   Fuera del tablero (aficiones.html): the hidden exterior. A 16:9 stage that
+   always covers the viewport holds the lake still and the reader on the branch,
+   so the drawing stays on the branch at any size.
+   -------------------------------------------------------------------------- */
+
+.exterior__stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.78vh);
+  height: max(56.25vw, 100vh);
+  transform: translate(-50%, -50%) scale(1.04);
+  will-change: transform;
+}
+.exterior__stage .exterior__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reader {
+  position: absolute;
+  left: 68%;
+  top: 70.5%;
+  width: 17%;
+  overflow: visible;
+  transform: rotate(3deg);
+  transform-origin: 20% 50%;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
+}
+.reader__body { stroke: #2b1d0e; stroke-width: 4.2; }
+.reader__body circle { fill: #f5e6b8; }
+.reader__cover { fill: #8b2f2f; }
+.reader__page { fill: #f8f1dc; transform-origin: 66px 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .reader__body { animation: reader-breathe 4.5s ease-in-out infinite; transform-origin: 80px 50px; }
+  .reader__page { animation: reader-page 9s ease-in-out infinite; }
+}
+@keyframes reader-breathe { 50% { transform: translateY(-0.6px) scaleY(1.01); } }
+@keyframes reader-page { 0%, 85%, 100% { transform: none; } 92% { transform: scaleX(-0.6); } }
+
+.hobbies {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: var(--s7) var(--pad-x) 40vh;
+}
+.hobbies__head,
+.hobby {
+  background: rgb(10 14 20 / 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: var(--r-lg);
+}
+.hobbies__head { display: inline-block; padding: var(--s5) var(--s6); }
+.hobbies__title {
+  margin: var(--s4) 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.hobbies__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s4);
+  margin: var(--s6) 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 760px;
+}
+.hobby { padding: var(--s5); }
+.hobby__icon {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--ch-amber);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hobby__name { margin: var(--s3) 0 0; font-family: var(--font-mono); font-size: var(--t-xl); color: var(--text); }
+.hobby__line { margin: var(--s2) 0 0; color: var(--dim-strong); font-size: var(--t-md); }
+.hobby__link { display: inline-block; margin-top: var(--s3); font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ch-amber); }
+
+/* The lap on the landing page is the door to it */
+.hero__circuit { pointer-events: auto; cursor: pointer; }
+.hero__circuit:hover .circuit__track,
+.hero__circuit:focus-visible .circuit__track { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ch) 70%, transparent)); }
+.hero__circuit:focus-visible { outline: 2px solid var(--ch); outline-offset: 6px; border-radius: var(--r-md); }
+
+/* Sobre mí back on the landing page, without the lap column */
+@media (min-width: 1100px) {
+  .section--about { grid-template-columns: minmax(0, 1fr); }
+}

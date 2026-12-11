@@ -46,6 +46,17 @@
          bank you are on. */
       'meta.title.robotica': 'Robótica — Luis Xavier García Pimentel Ascencio',
       'meta.title.about': 'Sobre mí — Luis Xavier García Pimentel Ascencio',
+      'meta.title.hobbies': 'Fuera del tablero — Luis Xavier García Pimentel Ascencio',
+      'hobbies.title': 'Fuera del tablero',
+      'hobbies.chess': 'Ajedrez',
+      'hobbies.chess.line': 'Bullet, ~2275 en Lichess.',
+      'hobbies.climbing': 'Escalada',
+      'hobbies.hiking': 'Senderismo',
+      'hobbies.reading': 'Leer',
+      'hobbies.hema.line': 'Historical European Martial Arts.',
+      'hobbies.inventing': 'Inventar e ingenierías',
+      'egg.circuit': 'Fuera del tablero: aficiones',
+      'egg.chess': 'Juega bullet 1+0 contra un bot de ~2275',
       'meta.title.senales': 'Señales e IA — Luis Xavier García Pimentel Ascencio',
       'meta.title.telemetria': 'Telemetría y potencia — Luis Xavier García Pimentel Ascencio',
       'meta.title.software': 'Software y herramientas — Luis Xavier García Pimentel Ascencio',
@@ -430,6 +441,17 @@
 
       'meta.title.robotica': 'Robotics — Luis Xavier García Pimentel Ascencio',
       'meta.title.about': 'About — Luis Xavier García Pimentel Ascencio',
+      'meta.title.hobbies': 'Off the board — Luis Xavier García Pimentel Ascencio',
+      'hobbies.title': 'Off the board',
+      'hobbies.chess': 'Chess',
+      'hobbies.chess.line': 'Bullet, ~2275 on Lichess.',
+      'hobbies.climbing': 'Climbing',
+      'hobbies.hiking': 'Hiking',
+      'hobbies.reading': 'Reading',
+      'hobbies.hema.line': 'Historical European Martial Arts.',
+      'hobbies.inventing': 'Inventing and tinkering',
+      'egg.circuit': 'Off the board: hobbies',
+      'egg.chess': 'Play 1+0 bullet against a ~2275 bot',
       'meta.title.senales': 'Signals & AI — Luis Xavier García Pimentel Ascencio',
       'meta.title.telemetria': 'Telemetry & power — Luis Xavier García Pimentel Ascencio',
       'meta.title.software': 'Software & tooling — Luis Xavier García Pimentel Ascencio',
@@ -1188,7 +1210,7 @@
     clampTimer = setTimeout(refreshBlurbClamps, 150);
   });
 
-  /* The door to the exterior: links to Sobre mí swing two dark leaves open onto
+  /* The door to the exterior: the hidden link to Fuera del tablero (the Nürburgring lap) swings two dark leaves open onto
      daylight before navigating, and leave a flag so the exterior fades in from
      that light. Modifier clicks, reduced motion and the page itself go straight. */
   function initDoor() {
@@ -1203,7 +1225,7 @@
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var path = (a.getAttribute('href') || '').split(/[?#]/)[0];
-      if (path !== 'sobre-mi' && path !== 'sobre-mi.html') return;
+      if (path !== 'aficiones' && path !== 'aficiones.html') return;
       if (motionReduced()) return;
       e.preventDefault();
       var door = document.createElement('div');

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title.hobbies">Fuera del tablero — Luis Xavier García Pimentel Ascencio</title>
+<meta name="description" data-i18n-content="hobbies.title" content="Fuera del tablero">
+
+<!-- No Calendly on the category pages: the booking well lives on the landing
+     only, so this page's policy never has to admit a third-party origin. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self';
+               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+               img-src 'self' data: https:;
+               font-src 'self' https://fonts.gstatic.com;
+               connect-src 'self';">
+
+<meta property="og:title" data-i18n-content="meta.title.hobbies" content="Fuera del tablero — Luis Xavier García Pimentel Ascencio">
+<meta property="og:description" data-i18n-content="hobbies.title" content="Fuera del tablero">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luisxavierxd.github.io/Portfolio/aficiones">
+<meta name="robots" content="noindex">
+<meta property="og:image" content="https://luisxavierxd.github.io/Portfolio/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-i18n-content="meta.ogImageAlt" content="Trazo de señal que pasa de ruido a una decisión discreta, sobre fondo azul-carbón, junto al nombre Luis Xavier García Pimentel Ascencio.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<link id="fonts-css" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+
+<link rel="stylesheet" href="styles.css?v=20261211a">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Navegación principal" data-i18n-aria="nav.ariaLabel">
+    <a class="brand" href="./" data-page-link>
+      <span class="brand__mark">LX</span>
+      <span class="brand__name">Luis Xavier García Pimentel Ascencio</span>
+      <span class="brand__subtitle" data-i18n="nav.subtitle">Ingeniería en Robótica · Tec GDL</span>
+    </a>
+    <ul class="nav__links">
+      <li><a class="nav__link" href="./#projects" data-page-link data-i18n="nav.projects">Proyectos</a></li>
+      <li><a class="nav__link" href="./#about" data-page-link data-i18n="nav.about">Sobre mí</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="EN — cambiar a inglés" data-i18n-aria="langToggle.ariaLabel">EN</button>
+      <a class="btn btn--primary btn--small" href="./#book" data-page-link data-i18n="nav.bookCta">Agendar</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="exterior" tabindex="-1">
+  <!-- Easter egg: reached only from the Nürburgring lap on the landing page. The work lives
+       inside the site; this is outside it. The lake is a still from Unreal Engine 5.8
+       (github.com/luisxavierxd/unreal-claude-engine); the reader on the branch is SVG. -->
+  <div class="exterior__scene" aria-hidden="true">
+    <div class="exterior__stage">
+      <img class="exterior__img" src="assets/lab/aficiones/lago-1280.webp"
+           srcset="assets/lab/aficiones/lago-1280.webp 1280w, assets/lab/aficiones/lago-2560.webp 2560w"
+           sizes="100vw" alt="" decoding="async">
+      <!-- A stick figure lying on the branch with a book; slow breathing and a page turn. -->
+      <svg class="reader" viewBox="0 0 200 80" focusable="false">
+        <g class="reader__body" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="34" cy="38" r="9"/>
+          <path d="M43 42 L112 50"/>
+          <path d="M112 50 L140 40 L168 50"/>
+          <path d="M112 50 L146 56 L176 54"/>
+          <path class="reader__arm" d="M60 45 L52 30 L62 22"/>
+          <path d="M70 46 L74 33 L66 23"/>
+        </g>
+        <g class="reader__book">
+          <path class="reader__cover" d="M52 24 L66 12 L80 20 L66 32 Z"/>
+          <path class="reader__page" d="M66 12 L80 20 L72 26 L60 18 Z"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <article class="hobbies" aria-labelledby="hobbies-heading">
+    <header class="hobbies__head">
+      <a class="backlink" href="./" data-page-link data-i18n="nav.back">Volver al tablero</a>
+      <h1 id="hobbies-heading" class="hobbies__title" data-i18n="hobbies.title">Fuera del tablero</h1>
+    </header>
+    <ul class="hobbies__grid">
+      <li class="hobby">
+        <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10M8 18h8l-1-6 2-3-3-3 1-3H9l1 3-3 3 2 3z"/></svg>
+        <h2 class="hobby__name" data-i18n="hobbies.chess">Ajedrez</h2>
+        <p class="hobby__line" data-i18n="hobbies.chess.line">Bullet, ~2275 en Lichess.</p>
+        <a class="hobby__link" href="https://lichess.org/@/luisxavierxd" target="_blank" rel="noopener noreferrer">lichess.org/@/luisxavierxd</a>
+      </li>
+      <li class="hobby">
+        <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21l5-9 3 4 2-3 4 8M9 7a2 2 0 1 0 0-.1M12 3l2 4"/></svg>
+        <h2 class="hobby__name" data-i18n="hobbies.climbing">Escalada</h2>
+      </li>
+      <li class="hobby">
+        <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8M13 5a1.5 1.5 0 1 0 0-.1M12 8l-1 4 2 3"/></svg>
+        <h2 class="hobby__name" data-i18n="hobbies.hiking">Senderismo</h2>
+      </li>
+      <li class="hobby">
+        <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg>
+        <h2 class="hobby__name" data-i18n="hobbies.reading">Leer</h2>
+      </li>
+      <li class="hobby">
+        <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L18 6M15 3l6 6M5 17l2 2M3 21l2-2M18 6l1-3 2 2-3 1"/></svg>
+        <h2 class="hobby__name">HEMA</h2>
+        <p class="hobby__line" data-i18n="hobbies.hema.line">Historical European Martial Arts.</p>
+      </li>
+      <li class="hobby">
+        <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+        <h2 class="hobby__name" data-i18n="hobbies.inventing">Inventar e ingenierías</h2>
+      </li>
+    </ul>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <ul class="footer__links">
+    <li><a class="footer__link" href="https://github.com/luisxavierxd" target="_blank" rel="noopener noreferrer" data-i18n="social.github">GitHub</a></li>
+    <li><a class="footer__link" href="https://www.linkedin.com/in/luis-xavier-garcía-pimentel-ascencio-251508333" target="_blank" rel="noopener noreferrer" data-i18n="social.linkedin">LinkedIn</a></li>
+    <li><a class="footer__link" href="mailto:luisxaviergpa@proton.me" data-i18n="social.email">Email</a></li>
+  </ul>
+  <p class="footer__meta">© <span id="year"></span> · <span data-i18n="footer.tagline">sitio estático en GitHub Pages</span></p>
+</footer>
+
+<script src="main.js?v=20261211a" defer></script>
+<script src="exterior.js?v=20261211a" defer></script>
+</body>
+</html>
