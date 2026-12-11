@@ -3068,21 +3068,83 @@ html.from-door--done body::after { opacity: 0; }
 .exterior__scene { z-index: 0; }
 .hobbies { position: relative; z-index: 1; pointer-events: none; }
 .hobbies__head, .hobby { pointer-events: auto; }
-.reader-list {
+.egg-list {
   position: fixed;
-  right: 4vw;
-  bottom: 36vh;   /* above the reader, not over it */
   z-index: 2;
-  max-width: 320px;
+  width: min(92vw, 400px);
   padding: var(--s4) var(--s5);
-  background: rgb(10 14 20 / 0.82);
+  background: rgb(10 14 20 / 0.86);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid rgb(255 214 120 / 0.35);
   border-radius: var(--r-lg);
 }
-.reader-list__title { margin: 0 0 var(--s2); font-family: var(--font-mono); font-size: var(--t-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ch-amber); }
-.reader-list ul { margin: 0; padding-left: 1.1em; color: var(--text); line-height: 1.7; }
+.egg-list--reader { right: 4vw; bottom: 36vh; }
+.egg-list--bird { right: 4vw; top: 33vh; }
+.egg-list__title { margin: 0 0 var(--s3); font-family: var(--font-mono); font-size: var(--t-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ch-amber); }
+.egg-list__items { margin: 0; padding: 0; list-style: none; counter-reset: egg; }
+.egg-list__items li {
+  counter-increment: egg;
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  column-gap: var(--s2);
+  padding: 5px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+.egg-list__items li:first-child { border-top: 0; }
+.egg-list__items li::before { content: counter(egg, decimal-leading-zero); grid-row: span 2; font-family: var(--font-mono); font-size: 11px; line-height: 1.9; color: var(--ch-amber); }
+.egg-list__items li > span:first-child { color: var(--text); line-height: 1.35; }
+.egg-list__items li > span:last-child { font-size: var(--t-sm); color: var(--dim-strong); }
+.egg-list__items li > span:last-child:empty { display: none; }
+
+.bird {
+  position: absolute;
+  left: 77.6%;
+  top: 14.8%;
+  width: 3.8%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4));
+}
+.bird svg { display: block; width: 100%; overflow: visible; }
+.bird:hover, .bird:focus-visible { filter: drop-shadow(0 0 6px rgb(255 214 120 / 0.95)); outline: none; }
+.bird__body ellipse, .bird__body circle:not(.bird__eye), .bird__tail { fill: #3b5f8a; }
+.bird__wing { fill: #24405f; }
+.bird__body > circle:first-of-type { fill: #3b5f8a; }
+.bird__beak { fill: #f0a020; }
+.bird__eye { fill: #fff; }
+.bird__legs { stroke: #2b1d0e; stroke-width: 1.4; fill: none; }
+.bird__body ellipse { fill: #e8d9b0; }
+.bird__notes text { font-size: 9px; fill: #fff6d8; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bird__body { animation: bird-hop 5s ease-in-out infinite; transform-origin: 14px 37px; }
+  .bird__notes text { animation: bird-note 5s ease-out infinite; }
+  .bird__notes text + text { animation-delay: 0.5s; }
+}
+@keyframes bird-hop { 0%, 60%, 100% { transform: none; } 66% { transform: rotate(-8deg); } 72% { transform: rotate(4deg); } }
+@keyframes bird-note { 0%, 62% { opacity: 0; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(4px, -12px); } }
+
+.hobbies__lede { margin: var(--s3) 0 0; max-width: 46ch; color: var(--dim-strong); line-height: 1.55; }
+.hobbies__tree {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s4) 0 0;
+  padding: 10px 16px;
+  font-size: var(--t-sm);
+  color: var(--text);
+  background: rgb(10 14 20 / 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 214 120 / 0.3);
+  border-radius: 999px;
+  pointer-events: auto;
+}
+.hobbies__tree svg { width: 18px; height: 18px; fill: none; stroke: var(--ch-amber); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hobbies__tree strong { color: var(--ch-amber); font-weight: 600; }
+
 
 .hobbies {
   max-width: var(--measure);
@@ -3283,3 +3345,22 @@ dialog.chess::backdrop { background: rgb(5 8 12 / 0.72); }
 .tele__foot { margin: 6px 0 0; font-size: 10px; color: var(--dim-strong); }
 html.telemetry .channel { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ch) 35%, transparent); }
 html.telemetry .about__circuit .circuit__car { r: 5; filter: drop-shadow(0 0 6px var(--ch)); }
+
+/* Easter egg: type "madrams" anywhere — the Baja chassis drives across */
+.egg-car {
+  position: fixed;
+  left: 0;
+  bottom: 12px;
+  z-index: 1600;
+  width: clamp(120px, 14vw, 200px);
+  pointer-events: none;
+  animation: egg-drive 3.2s cubic-bezier(.5,0,.6,1) forwards;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.5));
+}
+@keyframes egg-drive {
+  0% { transform: translateX(-110%); }
+  45% { transform: translateX(calc(50vw - 50%)) translateY(0); }
+  50% { transform: translateX(calc(50vw - 50%)) translateY(-14px) rotate(-6deg); }
+  56% { transform: translateX(calc(50vw - 40%)) translateY(0) rotate(0); }
+  100% { transform: translateX(110vw); }
+}

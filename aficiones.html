@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 <link id="fonts-css" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 
-<link rel="stylesheet" href="styles.css?v=20261211d">
+<link rel="stylesheet" href="styles.css?v=20261211e">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
@@ -76,10 +76,10 @@
             <path d="M39 63 L108 66"/>
             <path d="M108 66 L134 52 L160 64"/>
             <path d="M108 66 L140 70 L170 68"/>
-            <path d="M58 64 L56 46 L44 34"/>
-            <path d="M72 65 L74 47 L66 33"/>
+            <path d="M58 64 L54 50 L47 40"/>
+            <path d="M72 65 L72 50 L66 40"/>
           </g>
-          <g class="reader__book">
+          <g class="reader__book" transform="translate(0 4) rotate(-90 56 32) scale(0.9) translate(6.2 3.6)">
             <path class="reader__cover" d="M30 30 L56 22 L82 30 L82 34 L56 26 L30 34 Z"/>
             <path class="reader__leaf" d="M33 31 L56 24 L56 41 L35 46 Z"/>
             <path class="reader__leaf reader__leaf--r" d="M56 24 L79 31 L77 46 L56 41 Z"/>
@@ -87,24 +87,53 @@
           </g>
         </svg>
       </button>
+      <!-- A songbird on the upper branch. Click: the songs it sings. -->
+      <button class="bird" type="button" aria-expanded="false" aria-controls="bird-list"
+              aria-label="¿Qué está cantando?" data-i18n-aria="hobbies.bird.aria">
+        <svg viewBox="0 0 48 40" focusable="false" aria-hidden="true">
+          <g class="bird__notes"><text x="30" y="10">♪</text><text x="38" y="6">♫</text></g>
+          <g class="bird__body">
+            <path class="bird__tail" d="M6 24 L-2 20 L0 28 Z"/>
+            <ellipse cx="14" cy="25" rx="11" ry="7.5"/>
+            <circle cx="24" cy="17" r="6"/>
+            <path class="bird__beak" d="M29 15 L35 13.5 L29.5 18.5 Z"/>
+            <path class="bird__wing" d="M8 23 Q15 18 21 24 Q14 28 8 23 Z"/>
+            <circle class="bird__eye" cx="25.5" cy="15.5" r="1.1"/>
+            <path class="bird__legs" d="M12 32 L11 37 M17 32 L18 37"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </div>
 
-  <aside id="reader-list" class="reader-list" hidden>
-    <p class="reader-list__title" data-i18n="hobbies.reader.title">En la rama, leyendo</p>
-    <ul>
-      <li data-i18n="hobbies.reader.lotr">El universo de El Señor de los Anillos</li>
-      <li>Shadow Slave</li>
-      <li>Omniscient Reader</li>
-      <li data-i18n="hobbies.reader.yankee">Un yanqui en la corte del rey Arturo</li>
-      <li data-i18n="hobbies.reader.frieren">Frieren</li>
-    </ul>
+  <aside id="reader-list" class="egg-list egg-list--reader" hidden>
+    <p class="egg-list__title" data-i18n="hobbies.reader.title">En la rama, leyendo</p>
+    <ol class="egg-list__items">
+      <li><span data-i18n="hobbies.reader.lotr">El universo de El Señor de los Anillos</span><span>J. R. R. Tolkien</span></li>
+      <li><span>Shadow Slave</span><span>Guiltythree</span></li>
+      <li><span>Omniscient Reader</span><span>Sing Shong</span></li>
+      <li><span data-i18n="hobbies.reader.yankee">Un yanqui en la corte del rey Arturo</span><span>Mark Twain</span></li>
+      <li><span>Frieren</span><span>Kanehito Yamada · Tsukasa Abe</span></li>
+    </ol>
+  </aside>
+
+  <aside id="bird-list" class="egg-list egg-list--bird" hidden>
+    <p class="egg-list__title" data-i18n="hobbies.bird.title">En la rama de arriba, cantando</p>
+    <ol class="egg-list__items">
+      <li><span>Everybody Dies</span><span>Ayreon</span></li>
+      <li><span>High Hopes</span><span>Pink Floyd</span></li>
+      <li><span>Carried by the Wind</span><span></span></li>
+      <li><span>Comfortably Numb</span><span>Pink Floyd</span></li>
+      <li><span>Drive Home</span><span>Steven Wilson</span></li>
+      <li><span>Dead Dance</span><span>Lady Gaga</span></li>
+    </ol>
   </aside>
 
   <article class="hobbies" aria-labelledby="hobbies-heading">
     <header class="hobbies__head">
       <a class="backlink" href="./" data-page-link data-i18n="nav.back">Volver al tablero</a>
       <h1 id="hobbies-heading" class="hobbies__title" data-i18n="hobbies.title">Fuera del tablero</h1>
+      <p class="hobbies__lede" data-i18n="hobbies.lede">Lo que hago cuando no estoy construyendo robots. Algunos de los de la rama tienen algo que contarte.</p>
     </header>
     <ul class="hobbies__grid">
       <li class="hobby">
@@ -124,6 +153,7 @@
       <li class="hobby">
         <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg>
         <h2 class="hobby__name" data-i18n="hobbies.reading">Leer</h2>
+        <p class="hobby__line" data-i18n="hobbies.reading.line">Lo que leo lo trae el de la rama.</p>
       </li>
       <li class="hobby">
         <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L18 6M15 3l6 6M5 17l2 2M3 21l2-2M18 6l1-3 2 2-3 1"/></svg>
@@ -135,6 +165,10 @@
         <h2 class="hobby__name" data-i18n="hobbies.inventing">Inventar e ingenierías</h2>
       </li>
     </ul>
+    <p class="hobbies__tree">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-8M12 14c-4 0-7-2.5-7-6s3-6 7-6 7 2.5 7 6-3 6-7 6zM8 18l4-4 4 4"/></svg>
+      <span><strong data-i18n="hobbies.tree.k">Mi árbol favorito:</strong> <span data-i18n="hobbies.tree.v">la lluvia de oro, el de esta foto.</span></span>
+    </p>
   </article>
 </main>
 
@@ -147,8 +181,8 @@
   <p class="footer__meta">© <span id="year"></span> · <span data-i18n="footer.tagline">sitio estático en GitHub Pages</span></p>
 </footer>
 
-<script src="main.js?v=20261211a" defer></script>
-<script src="telemetry.js?v=20261211a" defer></script>
-<script src="exterior.js?v=20261211a" defer></script>
+<script src="main.js?v=20261211e" defer></script>
+<script src="telemetry.js?v=20261211e" defer></script>
+<script src="exterior.js?v=20261211e" defer></script>
 </body>
 </html>

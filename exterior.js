@@ -22,14 +22,18 @@
     }
   } catch (e) { /* storage blocked: no light on arrival, nothing else changes */ }
 
-  var reader = document.querySelector('.reader'), list = document.getElementById('reader-list');
-  if (reader && list) {
-    reader.addEventListener('click', function () {
-      var open = list.hidden;
-      list.hidden = !open;
-      reader.setAttribute('aria-expanded', open ? 'true' : 'false');
+  /* The reader and the bird each open their list; one open at a time. */
+  var pairs = [[document.querySelector('.reader'), document.getElementById('reader-list')],
+               [document.querySelector('.bird'), document.getElementById('bird-list')]];
+  pairs.forEach(function (pr) {
+    if (!pr[0] || !pr[1]) return;
+    pr[0].addEventListener('click', function () {
+      var open = pr[1].hidden;
+      pairs.forEach(function (q) { if (q[1]) { q[1].hidden = true; q[0].setAttribute('aria-expanded', 'false'); } });
+      pr[1].hidden = !open;
+      pr[0].setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-  }
+  });
 
   function ready() { document.querySelector('.exterior__scene').classList.add('is-ready'); }
   if (img.complete) ready(); else img.addEventListener('load', ready);

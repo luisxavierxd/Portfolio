@@ -48,6 +48,12 @@
       'meta.title.about': 'Sobre mí — Luis Xavier García Pimentel Ascencio',
       'meta.title.hobbies': 'Fuera del tablero — Luis Xavier García Pimentel Ascencio',
       'hobbies.title': 'Fuera del tablero',
+      'hobbies.lede': 'Lo que hago cuando no estoy construyendo robots. Algunos de los de la rama tienen algo que contarte.',
+      'hobbies.reading.line': 'Lo que leo lo trae el de la rama.',
+      'hobbies.bird.aria': '¿Qué está cantando?',
+      'hobbies.tree.k': 'Mi árbol favorito:',
+      'hobbies.tree.v': 'la lluvia de oro, el de esta foto.',
+      'hobbies.bird.title': 'En la rama de arriba, cantando',
       'hobbies.reader.aria': '¿Qué está leyendo?',
       'hobbies.reader.title': 'En la rama, leyendo',
       'hobbies.reader.lotr': 'El universo de El Señor de los Anillos',
@@ -448,6 +454,12 @@
       'meta.title.about': 'About — Luis Xavier García Pimentel Ascencio',
       'meta.title.hobbies': 'Off the board — Luis Xavier García Pimentel Ascencio',
       'hobbies.title': 'Off the board',
+      'hobbies.lede': 'What I do when I am not building robots. A couple of the ones on the branch have something to tell you.',
+      'hobbies.reading.line': 'The one on the branch knows what I read.',
+      'hobbies.bird.aria': 'What is it singing?',
+      'hobbies.tree.k': 'My favourite tree:',
+      'hobbies.tree.v': 'the golden shower tree, the one in this photo.',
+      'hobbies.bird.title': 'On the upper branch, singing',
       'hobbies.reader.aria': 'What is it reading?',
       'hobbies.reader.title': 'On the branch, reading',
       'hobbies.reader.lotr': 'The Lord of the Rings universe',
@@ -1360,11 +1372,11 @@
       console.log('%c LX %c ' + (es ? 'Convierto sensores en decisiones.' : 'I turn sensors into decisions.'),
         'background:#ffb000;color:#0a0e14;font-weight:700;padding:2px 6px', 'color:#ffb000');
       console.log(es
-        ? ['Hay tres secretos en el sitio:', '  · una vuelta que lleva a otra parte',
-           '  · una pieza que brilla junto a las habilidades', '  · un código de videojuego clásico',
+        ? ['Hay cuatro secretos en el sitio:', '  · una vuelta que lleva a otra parte',
+           '  · una pieza que brilla junto a las habilidades', '  · un código de videojuego clásico', '  · el nombre de un equipo de Baja SAE, tecleado',
            'El código está en github.com/luisxavierxd/Portfolio'].join('\n')
-        : ['There are three secrets on this site:', '  · a lap that leads somewhere else',
-           '  · a glowing piece next to the skills', '  · a classic video game code',
+        : ['There are four secrets on this site:', '  · a lap that leads somewhere else',
+           '  · a glowing piece next to the skills', '  · a classic video game code', '  · the name of a Baja SAE team, typed',
            'The code is at github.com/luisxavierxd/Portfolio'].join('\n'));
     } catch (e) { /* no console */ }
   }

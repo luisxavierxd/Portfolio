@@ -18,7 +18,24 @@
     var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     pos = k === CODE[pos] ? pos + 1 : (k === CODE[0] ? 1 : 0);
     if (pos === CODE.length) { pos = 0; toggle(); }
+    if (k.length === 1 && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) {
+      typed = (typed + k).slice(-7);
+      if (typed === 'madrams') { typed = ''; drive(); }
+    }
   });
+
+  /* Easter egg: typing "madrams" sends the MadRams Baja chassis (side view of the CAD
+     model from the MadRams advanced CAD course) across the bottom of the screen. */
+  var typed = '';
+  function drive() {
+    if (document.querySelector('.egg-car')) return;
+    var car = document.createElement('img');
+    car.className = 'egg-car';
+    car.alt = '';
+    car.src = 'assets/eggs/madrams.webp';
+    car.addEventListener('animationend', function () { car.remove(); });
+    document.body.appendChild(car);
+  }
 
   /* live inputs */
   var scrollV = 0, lastY = window.scrollY, lastT = performance.now();
