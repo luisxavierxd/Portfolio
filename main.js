@@ -76,6 +76,7 @@
 
       /* Vehicle pages sit a level below the Telemetría bank; each owns its
          browser-tab / share title the same way a bank page does. */
+      'meta.title.vehiculo.elyos': 'Elyos Racing — Luis Xavier García Pimentel Ascencio',
       'meta.title.vehiculo.madrams': 'MadRams — Luis Xavier García Pimentel Ascencio',
       'meta.title.vehiculo.quantum': 'Quantum Speed Racing — Luis Xavier García Pimentel Ascencio',
 
@@ -84,6 +85,7 @@
 
       /* Vehicle-page furniture — labels the data-rendered build sheets share. */
       'vehicle.back': 'Volver a Telemetría y potencia',
+      'vehicle.back.robotica': 'Volver a Robótica',
       'vehicle.siblings': 'Otros vehículos',
       'vehicle.modulesWord': 'módulos',
       'vehicle.modulesHeading': 'Módulos',
@@ -480,6 +482,7 @@
       'meta.title.ia': 'LLM / Orchestration — Luis Xavier García Pimentel Ascencio',
       'meta.title.formacion': 'Training — Luis Xavier García Pimentel Ascencio',
 
+      'meta.title.vehiculo.elyos': 'Elyos Racing — Luis Xavier García Pimentel Ascencio',
       'meta.title.vehiculo.madrams': 'MadRams — Luis Xavier García Pimentel Ascencio',
       'meta.title.vehiculo.quantum': 'Quantum Speed Racing — Luis Xavier García Pimentel Ascencio',
 
@@ -487,6 +490,7 @@
       'nav.siblings': 'Other banks',
 
       'vehicle.back': 'Back to Telemetry & power',
+      'vehicle.back.robotica': 'Back to Robotics',
       'vehicle.siblings': 'Other vehicles',
       'vehicle.modulesWord': 'modules',
       'vehicle.modulesHeading': 'Modules',
@@ -1484,6 +1488,71 @@
      in one place, next to the module it belongs to.
      -------------------------------------------------------------------- */
   var VEHICLES = {
+    elyos: {
+      ch: 'elyos',
+      name: 'Elyos Racing',
+      back: { key: 'vehicle.back.robotica', href: 'robotica#elyos' },
+      category: { es: 'Shell Eco-marathon · Prototype eléctrico + Autonomous Driving Challenge', en: 'Shell Eco-marathon · electric Prototype + Autonomous Driving Challenge' },
+      tagline: {
+        es: 'El control del motor y la autonomía del prototipo, temporada 2027.',
+        en: 'The prototype’s motor control and autonomy, 2027 season.'
+      },
+      hero: {
+        title: { es: 'Lazo FOC sincronizado con el PWM', en: 'FOC loop synchronized with the PWM' },
+        lede: {
+          es: 'En el driver FOC (Teensy 4.1) implementé el muestreo de corriente sincronizado con el PWM: el cómputo del lazo bajó de ≈68 a ≈5.4 µs y el jitter de ≈27 a ≈0.6 µs, medidos en banco. Ahora encabezo el paso a FOC sensorless. Presenté el driver en la expo de NXP, y el coche completo, sobre todo la parte autónoma, en la FIL de Guadalajara.',
+          en: 'On the FOC driver (Teensy 4.1) I implemented PWM-synchronized current sampling: loop compute dropped from ≈68 to ≈5.4 µs and jitter from ≈27 to ≈0.6 µs, measured on the bench. I now lead the move to sensorless FOC. I presented the driver at the NXP expo, and the full car, above all the autonomous part, at the Guadalajara International Book Fair (FIL).'
+        }
+      },
+      modules: [
+        {
+          name: { es: 'Driver del motor', en: 'Motor driver' },
+          solves: { es: 'El control del motor de tracción.', en: 'Control of the traction motor.' },
+          decision: {
+            es: 'Muestreo de corriente sincronizado con el PWM en una Teensy 4.1: cómputo del lazo de ≈68 a ≈5.4 µs y jitter de ≈27 a ≈0.6 µs. Lo siguiente es FOC sensorless.',
+            en: 'PWM-synchronized current sampling on a Teensy 4.1: loop compute from ≈68 to ≈5.4 µs and jitter from ≈27 to ≈0.6 µs. Next up is sensorless FOC.'
+          },
+          chips: ['FOC', 'Sensorless', 'Teensy 4.1'],
+          status: 'bench'
+        },
+        {
+          name: { es: 'Stack autónomo', en: 'Autonomy stack' },
+          solves: { es: 'Estimación, planeación y actuación del ADC.', en: 'Estimation, planning and actuation for the ADC.' },
+          decision: {
+            es: 'Construí la mayor parte del stack ROS 2 del ADC, con perfiles de velocidad de energía óptima. Hecho en SIL; falta el montaje en el coche.',
+            en: 'I built most of the ADC’s ROS 2 stack, with energy-optimal speed profiles. Done in SIL; mounting on the car is pending.'
+          },
+          chips: ['ROS 2', 'CasADi', 'pymoo'],
+          status: 'integration'
+        },
+        {
+          name: { es: 'Gemelo digital', en: 'Digital twin' },
+          solves: { es: 'Probar el coche sin el coche.', en: 'Testing the car without the car.' },
+          decision: {
+            es: 'Gemelo en Gazebo e Isaac Sim que ya corre en paralelo al hardware, en banco.',
+            en: 'A twin in Gazebo and Isaac Sim that already runs in parallel with the hardware, on the bench.'
+          },
+          chips: ['Gazebo', 'Isaac Sim / OpenUSD'],
+          status: 'bench'
+        },
+        {
+          name: { es: 'Percepción', en: 'Perception' },
+          solves: { es: 'Obstáculos con LiDAR; líneas y señal de alto con cámara.', en: 'Obstacles with LiDAR; lines and the stop sign with a camera.' },
+          decision: {
+            es: 'Sin pre-mapa, porque los obstáculos cambian de lugar entre intentos. Un tracker con Kalman da ID estable a pines y conos, y solo los confirmados en 5 barridos entran al plan. En la Orin Nano la cámara bajó de 145 a 49 ms por cuadro 4K para caber en 10 Hz. Probado con datos sintéticos y en el SIL; falta montarlo y calibrarlo.',
+            en: 'No prior map, because obstacles move between attempts. A Kalman tracker gives pins and cones a stable ID, and only those confirmed over 5 sweeps enter the plan. On the Orin Nano the camera went from 145 to 49 ms per 4K frame to fit in 10 Hz. Tested on synthetic data and in SIL; mounting and calibration are pending.'
+          },
+          chips: ['ROS 2', 'LiDAR', 'Kalman', 'Orin Nano'],
+          status: 'integration'
+        }
+      ],
+      state: {
+        es: 'El driver y el gemelo están validados en banco y el stack en SIL. Falta el montaje en el coche, la demo autónoma (abr-2027) y el ADC en Polonia, Silesia Ring (jun-2027).',
+        en: 'The driver and the twin are bench-validated and the stack runs in SIL. Still to come: mounting on the car, the autonomous demo (Apr 2027) and the ADC in Poland, Silesia Ring (Jun 2027).'
+      },
+      doc: { url: 'https://elyos-racing.github.io/team-portfolio/projects/adc', label: 'team' }
+    },
+
     madrams: {
       ch: 'coche',
       name: 'MadRams',
@@ -1523,11 +1592,11 @@
           name: { es: 'Suspensión', en: 'Suspension' },
           solves: { es: 'Recorrido de suspensión para data logging.', en: 'Suspension travel for data logging.' },
           decision: {
-            es: 'Se difirió el AS5600 y se tomaron potenciómetros OEM GM, aceptando ±2–3 % de linealidad (~±3–4 mm en 150 mm) porque la necesidad de hoy es data logging, no control cerrado.',
-            en: 'The AS5600 was deferred for OEM GM potentiometers, accepting ±2–3 % linearity (~±3–4 mm over 150 mm) because today’s need is data logging, not closed-loop control.'
+            es: 'Se difirió el AS5600 y se tomaron potenciómetros OEM GM, aceptando ±2–3 % de linealidad (~±3–4 mm en 150 mm) porque la necesidad de hoy es data logging, no control cerrado. Ya están montados en el coche.',
+            en: 'The AS5600 was deferred for OEM GM potentiometers, accepting ±2–3 % linearity (~±3–4 mm over 150 mm) because today’s need is data logging, not closed-loop control. They are already mounted on the car.'
           },
           chips: ['potenciómetro OEM', 'data logging'],
-          status: 'design'
+          status: 'integration'
         },
         {
           name: { es: 'RPM y CVT', en: 'RPM & CVT' },
@@ -1551,8 +1620,8 @@
         }
       ],
       state: {
-        es: 'Casi todo está diseñado y documentado, con hardware pendiente de comprar y validar. Lo único citable como resultado es el 4.º lugar en Endurance, Baja SAE Oregon.',
-        en: 'Almost everything is designed and documented, with hardware still to buy and validate. The only citable result is 4th place in Endurance, Baja SAE Oregon.'
+        es: 'La suspensión ya está montada en el coche. El resto está diseñado y documentado, con hardware pendiente de comprar y validar. Lo único citable como resultado es el 4.º lugar en Endurance, Baja SAE Oregon.',
+        en: 'The suspension sensing is already mounted on the car. The rest is designed and documented, with hardware still to buy and validate. The only citable result is 4th place in Endurance, Baja SAE Oregon.'
       },
       doc: { url: 'https://balsam-ringer-081.notion.site/797b2fdbb6b982669b6981bc59cf0b23', label: 'default' }
     },
@@ -1624,8 +1693,8 @@
 
   };
 
-  var VEHICLE_ORDER = ['madrams', 'quantum'];
-  var VEHICLE_PAGE = { madrams: 'coche-madrams', quantum: 'quantum' };
+  var VEHICLE_ORDER = ['elyos', 'madrams', 'quantum'];
+  var VEHICLE_PAGE = { elyos: 'coche-elyos', madrams: 'coche-madrams', quantum: 'quantum' };
 
   /* Pick the current-language string from an {es, en} pair, falling back to ES
      (the authored language) if a translation is ever missing. */
@@ -1668,8 +1737,9 @@
 
     /* ---- Subhead: backlink to the parent bank, name, framing, count ---- */
     var head = make('section', 'section section--sub');
-    var back = make('a', 'backlink', dict['vehicle.back'] || 'Volver a Telemetría y potencia');
-    back.setAttribute('href', 'telemetria');
+    var backTo = v.back || { key: 'vehicle.back', href: 'telemetria' };   /* Elyos lives in Robótica */
+    var back = make('a', 'backlink', dict[backTo.key] || 'Volver a Telemetría y potencia');
+    back.setAttribute('href', backTo.href);
     back.setAttribute('data-page-link', '');
     head.appendChild(back);
     head.appendChild(make('h1', 'subhead__title', v.name));
