@@ -70,6 +70,8 @@
       'hobbies.hema.line': 'Historical European Martial Arts: esgrima histórica sacada de manuales antiguos.',
       'hobbies.inventing': 'Inventar e ingenierías',
       'egg.circuit': 'Fuera del tablero: aficiones',
+      'egg.scope': 'Señal cruda: un código. Actívalo.',
+      'egg.scope': 'Raw signal: a code. Trigger it.',
       'egg.chess': 'Juega bullet 1+0 contra un bot de ~2275',
       'meta.title.senales': 'Señales e IA — Luis Xavier García Pimentel Ascencio',
       'meta.title.telemetria': 'Telemetría y potencia — Luis Xavier García Pimentel Ascencio',

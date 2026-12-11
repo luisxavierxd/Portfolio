@@ -2,8 +2,8 @@
    Easter egg: telemetry mode. ↑↑↓↓←→←→BA on any page (Esc or the code again
    to leave). A race-engineer HUD reads the visitor, live: scroll speed, pointer
    speed, frame rate, connection, time on the page, with a scrolling trace.
-   A circuit is drawn (behind the landing hero, or around the screen on any
-   other page) and the Elyos and MadRams cars, seen from above, race on it;
+   A circuit is drawn behind the landing hero (from any other page the code
+   takes you there first) and the Elyos and MadRams cars, seen from above, race on it;
    every lap of each car is timed, with its best kept.
    ========================================================================== */
 (function () {
@@ -18,7 +18,7 @@
     if (on && e.key === 'Escape') { toggle(); return; }
     var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     pos = k === CODE[pos] ? pos + 1 : (k === CODE[0] ? 1 : 0);
-    if (pos === CODE.length) { pos = 0; toggle(); }
+    if (pos === CODE.length) { pos = 0; start(); }
     if (k.length === 1 && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) {
       typed = (typed + k).slice(-7);
       if (typed === 'madrams') { typed = ''; drive(); }
@@ -53,6 +53,25 @@
     lastPx = [e.clientX, e.clientY]; lastPt = now;
   }, { passive: true });
 
+
+  /* The race lives on the landing page: anywhere else the code takes you there. */
+  function start() {
+    if (on || document.querySelector('.hero')) { toggle(); return; }
+    try { sessionStorage.setItem('lx-telemetry', '1'); } catch (e) { /* blocked */ }
+    var lang = (document.documentElement.lang || 'es').indexOf('en') === 0 ? '?lang=en' : '';
+    location.href = './' + lang;
+  }
+  var scope = document.querySelector('.hero__scope');
+  if (scope) {
+    scope.addEventListener('click', toggle);
+    scope.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  }
+  try {
+    if (document.querySelector('.hero') && sessionStorage.getItem('lx-telemetry') === '1') {
+      sessionStorage.removeItem('lx-telemetry');
+      setTimeout(toggle, 300);
+    }
+  } catch (e) { /* blocked */ }
 
   function toggle() {
     on = !on;
@@ -147,7 +166,8 @@
   function buildTrack() {
     dropTrack();
     var hero = document.querySelector('.hero');
-    var host = hero || document.body;
+    if (!hero) return;
+    var host = hero;
     var W = hero ? hero.offsetWidth : window.innerWidth, H = hero ? hero.offsetHeight : window.innerHeight;
     track = document.createElementNS(NS, 'svg');
     track.setAttribute('class', 'race' + (hero ? ' race--hero' : ' race--screen'));

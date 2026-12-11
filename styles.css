@@ -3438,3 +3438,19 @@ main.exterior { min-height: calc(100svh - 59px); }
 .chess__banner--loss .chess__banner-big { color: #ff7a7a; text-shadow: 0 0 18px rgb(255 122 122 / 0.55); }
 .chess__banner-small { font-size: var(--t-md); color: var(--text); }
 @keyframes chess-banner { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+
+/* Hero raw signal = the Konami code: letters on hover, click starts telemetry mode */
+.hero__scope[role="button"] { cursor: pointer; }
+.hero__scope:focus-visible { outline: 2px solid var(--ch); outline-offset: 6px; border-radius: var(--r-sm); }
+.hero__abar { stroke: var(--ch); opacity: 0; animation: marker-in 0.35s var(--ease) 1.6s forwards; }
+.hero__code text {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-anchor: middle;
+  fill: var(--ch);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+.hero__scope:hover .hero__code text,
+.hero__scope:focus-visible .hero__code text { opacity: 0.85; }
+.hero__code text:nth-child(n) { transition-delay: calc(var(--i, 0) * 30ms); }

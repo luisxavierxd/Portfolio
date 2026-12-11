@@ -43,7 +43,7 @@
      rather than linked here: as a render-blocking stylesheet in <head> it cost
      ~900ms before first paint for a widget most visitors never scroll to. -->
 
-<link rel="stylesheet" href="styles.css?v=20261211p">
+<link rel="stylesheet" href="styles.css?v=20261211r">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
@@ -72,17 +72,19 @@
 <main id="main" tabindex="-1">
 
   <section class="hero">
-    <div class="hero__scope">
+    <div class="hero__scope" role="button" tabindex="0" aria-label="Señal cruda: un código. Actívalo." data-i18n-aria="egg.scope">
       <svg class="trace hero__trace" viewBox="0 0 400 120" aria-hidden="true" focusable="false"><!-- TRACE: hero —
-           raw sensor noise on the left, decaying as it is filtered, resolving into a
-           two-step discrete output that latches at the marker. sensor -> decision. -->
+           the raw input is a code: ↑↑↓↓←→←→BA written as pulses (up and down spikes, teeth
+           leaning left and right, two bowls for B, a peak with its bar for A), its amplitude
+           decaying like filtered noise, then the two-step decision. Hover shows the letters;
+           a click (or typing the code) starts telemetry mode. -->
         <path pathLength="1" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              d="M16 66 L22 38 L29 84 L35 52 L43 92 L49 44 L56 74 L63 40 L70 88 L78 58 L84 46 L91 90
-                 L99 60 L105 78 L112 48 L119 82 L127 62 L134 72 L141 55 L148 80 L156 64 L163 70
-                 L170 58 L178 74 L185 63 L192 69 L200 61 L207 71 L214 65 L221 66 L232 66"/>
+              d="M16 66 L20.0 66.0 L24.0 36.0 L28.0 66.0 L41.6 66.0 L45.6 38.0 L49.6 66.0 L63.2 66.0 L67.2 92.0 L71.2 66.0 L84.8 66.0 L88.8 90.0 L92.8 66.0 L105.4 66.0 L106.4 44.0 L117.4 66.0 L127.0 66.0 L138.0 46.0 L139.0 66.0 L148.6 66.0 L149.6 48.0 L160.6 66.0 L170.2 66.0 L181.2 50.0 L182.2 66.0 L191.8 66.0 L194.8 52.0 L197.8 61.1 L200.8 52.0 L203.8 66.0 L213.4 66.0 L219.4 54.0 L225.4 66.0 L232 66"/>
+        <path class="hero__abar" fill="none" stroke-width="1.6" stroke-linecap="round" d="M216.4 61.0 L222.4 61.0"/>
         <path pathLength="1" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
               d="M232 66 V48 H278 V30 H370"/>
         <circle cx="370" cy="30" r="5"/>
+        <g class="hero__code"><text x="24.0" y="104">↑</text><text x="45.6" y="104">↑</text><text x="67.2" y="104">↓</text><text x="88.8" y="104">↓</text><text x="111.4" y="104">←</text><text x="133.0" y="104">→</text><text x="154.6" y="104">←</text><text x="176.2" y="104">→</text><text x="197.8" y="104">B</text><text x="219.4" y="104">A</text></g>
       </svg>
       <p class="hero__axis">
         <span class="hero__axis-in" data-i18n="hero.scope.in">IN · CRUDO</span>
@@ -813,8 +815,8 @@
 </footer>
 
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-<script src="main.js?v=20261211k" defer></script>
-<script src="telemetry.js?v=20261211q" defer></script>
+<script src="main.js?v=20261211r" defer></script>
+<script src="telemetry.js?v=20261211r" defer></script>
 <script src="ajedrez.js?v=20261211o" defer></script>
 </body>
 </html>
