@@ -451,7 +451,7 @@
       'hobbies.reader.aria': 'What is it reading?',
       'hobbies.reader.title': 'On the branch, reading',
       'hobbies.reader.lotr': 'The Lord of the Rings universe',
-      'hobbies.reader.yankee': 'A Connecticut Yankee in King Arthur's Court',
+      'hobbies.reader.yankee': 'A Connecticut Yankee in King Arthur’s Court',
       'hobbies.reader.frieren': 'Frieren',
       'hobbies.chess': 'Chess',
       'hobbies.chess.line': 'Bullet, ~2275 on Lichess.',
@@ -1352,6 +1352,23 @@
      -------------------------------------------------------------------- */
   var LAP_MS = 80000; /* 20.8 km at an ambient pace — slow enough to read past */
 
+
+  /* For whoever opens the dev tools. */
+  function consoleHello() {
+    try {
+      var es = (document.documentElement.lang || 'es').indexOf('en') !== 0;
+      console.log('%c LX %c ' + (es ? 'Convierto sensores en decisiones.' : 'I turn sensors into decisions.'),
+        'background:#ffb000;color:#0a0e14;font-weight:700;padding:2px 6px', 'color:#ffb000');
+      console.log(es
+        ? ['Hay tres secretos en el sitio:', '  · una vuelta que lleva a otra parte',
+           '  · una pieza que brilla junto a las habilidades', '  · un código de videojuego clásico',
+           'El código está en github.com/luisxavierxd/Portfolio'].join('\n')
+        : ['There are three secrets on this site:', '  · a lap that leads somewhere else',
+           '  · a glowing piece next to the skills', '  · a classic video game code',
+           'The code is at github.com/luisxavierxd/Portfolio'].join('\n'));
+    } catch (e) { /* no console */ }
+  }
+
   function initCircuit() {
     var circuit = document.querySelector('.about__circuit');
     if (!circuit) return;
@@ -1379,26 +1396,36 @@
     }
 
     var running = false;
-    var startedAt = 0;
-    var elapsed = 0; /* lap progress kept across pauses, so it resumes in place */
+    var last = 0;
+    var prog = 0;      /* lap fraction, kept across pauses so it resumes in place */
+    var lapStart = 0;  /* real time the current lap began (for telemetry mode) */
 
+    /* Telemetry mode (telemetry.js) sets window.circuitSpeed for a hot lap and
+       listens for 'circuit:lap' with the real lap time. */
     function frame(now) {
       if (!running) return;
-      place((((now - startedAt) + elapsed) % LAP_MS) / LAP_MS);
+      var speed = window.circuitSpeed || 1;
+      prog += (now - last) * speed / LAP_MS;
+      last = now;
+      if (prog >= 1) {
+        prog -= Math.floor(prog);
+        document.dispatchEvent(new CustomEvent('circuit:lap', { detail: { ms: now - lapStart } }));
+        lapStart = now;
+      }
+      place(prog);
       requestAnimationFrame(frame);
     }
 
     function start(now) {
       if (running) return;
       running = true;
-      startedAt = now;
+      last = now;
+      if (!lapStart) lapStart = now;
       requestAnimationFrame(frame);
     }
 
-    function stop(now) {
-      if (!running) return;
+    function stop() {
       running = false;
-      elapsed = (elapsed + (now - startedAt)) % LAP_MS;
     }
 
     if (typeof window.IntersectionObserver !== 'function') {
@@ -1413,7 +1440,7 @@
           circuit.classList.add('is-onscreen');
           start(performance.now());
         } else {
-          stop(performance.now());
+          stop();
         }
       }
     }, { rootMargin: '80px 0px' });
@@ -1921,6 +1948,7 @@
   initDoor();
   initBankReveal();
   initCircuit();
+  consoleHello();
   initBookingTabs();
   initCalendlyDefer();
   initCalendlyAutoHeight();
