@@ -60,6 +60,10 @@
     dlg.querySelector('.chess__close').addEventListener('click', function () { dlg.close(); });
     dlg.querySelector('.chess__again').addEventListener('click', function () { flipped = !flipped; newGame(); });
     dlg.addEventListener('close', stopClock);
+    boardEl.addEventListener('pointerdown', onDown);
+    boardEl.addEventListener('pointermove', onMove);
+    boardEl.addEventListener('pointerup', onUp);
+    boardEl.addEventListener('pointercancel', onUp);
   }
 
   function me() { return flipped ? 'b' : 'w'; }
@@ -94,20 +98,58 @@
       }
     }
     boardEl.innerHTML = html;
-    boardEl.querySelectorAll('.sq').forEach(function (el) { el.addEventListener('click', onSquare); });
     drawClocks();
   }
 
-  function onSquare(e) {
+  /* Drag or click, both through pointer events on the board (one listener, survives re-renders). */
+  var drag = null;
+  function sqAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    el = el && el.closest ? el.closest('.sq') : null;
+    return el ? el.getAttribute('data-sq') : null;
+  }
+  function tryMove(from, to) {
+    var mv = null;
+    try { mv = game.move({ from: from, to: to, promotion: 'q' }); } catch (err) { mv = null; }
+    if (mv) played(mv);
+    return mv;
+  }
+  function onDown(e) {
     if (over || game.turn() !== me()) return;
-    var sq = e.currentTarget.getAttribute('data-sq'), p = game.get(sq);
-    if (selected) {
-      var mv = null;
-      try { mv = game.move({ from: selected, to: sq, promotion: 'q' }); } catch (err) { mv = null; }
-      if (mv) { played(mv); return; }
-    }
-    selected = p && p.color === me() ? sq : null;
+    var sq = sqAt(e.clientX, e.clientY);
+    if (!sq) return;
+    var p = game.get(sq);
+    if (selected && selected !== sq && tryMove(selected, sq)) return;    // click-click
+    if (!(p && p.color === me())) { selected = null; render(); return; }
+    selected = sq;
     render();
+    var src = boardEl.querySelector('[data-sq="' + sq + '"] .pc');
+    if (!src) return;
+    var r = src.getBoundingClientRect();
+    var ghost = src.cloneNode(true);
+    ghost.className += ' pc--ghost';
+    ghost.style.width = r.width + 'px'; ghost.style.fontSize = getComputedStyle(src).fontSize;
+    dlg.appendChild(ghost);   // inside the dialog: it lives in the top layer
+    src.style.opacity = '0.3';
+    drag = { from: sq, ghost: ghost, src: src, moved: false, x: e.clientX, y: e.clientY };
+    place(e.clientX, e.clientY);
+    boardEl.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  }
+  function place(x, y) { drag.ghost.style.transform = 'translate(' + (x - drag.ghost.offsetWidth / 2) + 'px,' + (y - drag.ghost.offsetHeight / 2) + 'px)'; }
+  function onMove(e) {
+    if (!drag) return;
+    if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 4) drag.moved = true;
+    place(e.clientX, e.clientY);
+  }
+  function onUp(e) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    d.ghost.remove();
+    var to = sqAt(e.clientX, e.clientY);
+    if (d.moved && to && to !== d.from && tryMove(d.from, to)) return;
+    d.src.style.opacity = '';
+    if (d.moved) { selected = null; render(); }      // dropped off-board / illegal: snap back
   }
 
   function played(mv) {

@@ -3115,9 +3115,12 @@ a.about__circuit:focus-visible svg { outline: 2px solid var(--ch); outline-offse
 .chess-egg {
   margin-left: var(--s2);
   padding: 0 4px;
-  font-size: 1rem;
+  font-size: 1.5rem;
   line-height: 1;
-  color: color-mix(in srgb, var(--dim-strong) 55%, transparent);
+  vertical-align: -0.2em;
+  color: var(--ch-amber);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--ch-amber) 70%, transparent);
+  animation: knight-glow 2.8s ease-in-out infinite;
   background: none;
   border: 0;
   cursor: pointer;
@@ -3126,7 +3129,8 @@ a.about__circuit:focus-visible svg { outline: 2px solid var(--ch); outline-offse
 .chess-egg:hover, .chess-egg:focus-visible { color: var(--ch-amber); transform: translateY(-1px) rotate(-8deg); }
 
 dialog.chess {
-  width: min(92vw, 520px);
+  width: min(94vw, calc(88vh - 120px), 720px);
+  max-height: 96vh;
   padding: var(--s4);
   color: var(--text);
   background: var(--panel);
@@ -3158,6 +3162,8 @@ dialog.chess::backdrop { background: rgb(5 8 12 / 0.72); }
   cursor: pointer;
 }
 .chess__board {
+  touch-action: none;
+  user-select: none;
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   grid-template-rows: repeat(8, 1fr);
@@ -3175,7 +3181,8 @@ dialog.chess::backdrop { background: rgb(5 8 12 / 0.72); }
   min-width: 0;
   min-height: 0;
   aspect-ratio: 1;
-  font-size: clamp(1.6rem, 7vw, 2.6rem);
+  overflow: hidden;
+  font-size: min(9vw, calc((88vh - 120px) / 10), 4.4rem);
   line-height: 1;
 }
 .sq--l { background: #d8c9a3; }
@@ -3188,3 +3195,20 @@ dialog.chess::backdrop { background: rgb(5 8 12 / 0.72); }
 .pc--b { color: #111; text-shadow: 0 0 1px #fff3; }
 .chess__note { margin: var(--s3) 0 0; font-size: var(--t-sm); color: var(--dim-strong); }
 .chess__note a { color: var(--ch-amber); }
+
+@keyframes knight-glow {
+  50% { text-shadow: 0 0 14px var(--ch-amber), 0 0 2px #fff8; }
+}
+@media (prefers-reduced-motion: reduce) { .chess-egg { animation: none; } }
+.pc { pointer-events: none; }
+.pc--ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  line-height: 1;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.5));
+}
