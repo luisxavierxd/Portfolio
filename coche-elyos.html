@@ -8,11 +8,12 @@
 
 <meta http-equiv="Content-Security-Policy"
       content="default-src 'self';
-               script-src 'self';
+               script-src 'self' 'wasm-unsafe-eval';
+               worker-src 'self' blob:;
                style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-               img-src 'self' data: https:;
+               img-src 'self' data: blob: https:;
                font-src 'self' https://fonts.gstatic.com;
-               connect-src 'self';">
+               connect-src 'self' blob: data:;">
 
 <meta property="og:title" data-i18n-content="meta.title.vehiculo.elyos" content="Elyos Racing — Luis Xavier García Pimentel Ascencio">
 <meta property="og:description" content="Elyos Racing (Shell Eco-marathon): driver FOC, stack autónomo ROS 2, gemelo digital y percepción para el Autonomous Driving Challenge, subsistema por subsistema.">
@@ -80,6 +81,7 @@
 </footer>
 
 <script src="main.js?v=20261211k" defer></script>
+<script type="module" src="assets/3d/viewer.js"></script>
 <script src="telemetry.js?v=20261211e" defer></script>
 </body>
 </html>

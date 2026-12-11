@@ -1498,6 +1498,11 @@
       ch: 'elyos',
       name: 'Elyos Racing',
       back: { key: 'vehicle.back.robotica', href: 'robotica#elyos' },
+      model: {
+        src: 'assets/3d/elyos-car.glb',
+        alt: { es: 'Modelo 3D del coche 2026 de Elyos Racing (ensamble de SolidWorks), base del kit autónomo.', en: 'Elyos Racing 2026 car 3D model (SolidWorks assembly), base of the autonomous kit.' },
+        credit: { es: 'Coche 2026, del portafolio del equipo Elyos Racing', en: '2026 car, from the Elyos Racing team portfolio' }
+      },
       category: { es: 'Shell Eco-marathon · Prototype eléctrico + Autonomous Driving Challenge', en: 'Shell Eco-marathon · electric Prototype + Autonomous Driving Challenge' },
       tagline: {
         es: 'El control del motor y la autonomía del prototipo, temporada 2027.',
