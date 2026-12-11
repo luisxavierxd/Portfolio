@@ -3344,7 +3344,6 @@ dialog.chess::backdrop { background: rgb(5 8 12 / 0.72); }
 .tele__trace { display: block; width: 100%; height: 56px; margin-top: 8px; border-top: 1px solid var(--rule); }
 .tele__foot { margin: 6px 0 0; font-size: 10px; color: var(--dim-strong); }
 html.telemetry .channel { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ch) 35%, transparent); }
-html.telemetry .about__circuit .circuit__car { r: 5; filter: drop-shadow(0 0 6px var(--ch)); }
 
 /* Easter egg: type "madrams" anywhere — the Baja chassis drives across */
 .egg-car {
@@ -3404,3 +3403,38 @@ main.exterior { min-height: calc(100svh - 59px); }
 .reader__cover--b { fill: #5e1c1c; }
 .reader__spine { stroke: #2a0c0c; stroke-width: 1.6; stroke-linecap: round; }
 .reader__hand { fill: #2b1d0e; }
+
+/* Telemetry mode race: a circuit behind the landing hero (or around the screen) */
+.hero.has-race { position: relative; isolation: isolate; }
+.race { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; overflow: visible; }
+.race--screen { position: fixed; z-index: 1400; }
+.race path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.race__kerb { stroke: color-mix(in srgb, var(--ch-amber) 35%, transparent); stroke-width: 50; stroke-dasharray: 12 12; }
+.race__asphalt { stroke: rgb(30 36 46 / 0.92); stroke-width: 42; }
+.race__line { stroke: rgb(255 255 255 / 0.35); stroke-width: 1.5; stroke-dasharray: 12 14; }
+.race__start { fill: #fff; opacity: 0.8; }
+.race__car { filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.6)); }
+.tele__v[data-v="elyos"] { color: var(--ch-elyos); }
+.tele__v[data-v="madrams"] { color: var(--ch-coche); }
+
+/* Chess: the result, big, over the board */
+.chess__board { position: relative; }
+.chess__banner {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  text-align: center;
+  background: rgb(8 10 14 / 0.62);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: chess-banner 0.35s var(--ease) both;
+}
+.chess__banner[hidden] { display: none; }
+.chess__banner-big { font-family: var(--font-mono); font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: 0.04em; color: var(--ch-amber); text-shadow: 0 0 18px rgb(255 176 0 / 0.6); }
+.chess__banner--win .chess__banner-big { color: #6ee7a8; text-shadow: 0 0 18px rgb(110 231 168 / 0.6); }
+.chess__banner--loss .chess__banner-big { color: #ff7a7a; text-shadow: 0 0 18px rgb(255 122 122 / 0.55); }
+.chess__banner-small { font-size: var(--t-md); color: var(--text); }
+@keyframes chess-banner { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }

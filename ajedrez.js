@@ -76,11 +76,11 @@
   function newGame() {
     game = new Chess();
     clock = { w: BASE, b: BASE };
-    selected = null; lastMove = null; over = false; started = false;
+    selected = null; lastMove = null; over = false; started = false; banner = null;
     stopClock();
     send('ucinewgame'); send('isready');
     // the bot's rating is set to Luis's own Lichess bullet rating
-    dlg.querySelector('.chess__who').textContent = 'Bot ~' + ELO + ' · ' + T('mi rating en Lichess', 'my Lichess rating');
+    dlg.querySelector('.chess__who').textContent = 'Bot ~' + ELO + ' · ' + T('mi rating máximo en Lichess', 'my peak Lichess rating');
     clockEls = flipped ? { w: topClock, b: bottomClock } : { w: bottomClock, b: topClock };   // yours is always at the bottom
     drawRecord();
     status(T('Te toca: el reloj arranca con tu primera jugada.', 'Your move: the clock starts with your first move.'));
@@ -104,7 +104,7 @@
           (p ? '<span class="pc pc--' + p.color + '">' + GLYPH[p.color + p.type] + '</span>' : '') + '</button>';
       }
     }
-    boardEl.innerHTML = html;
+    boardEl.innerHTML = html + bannerHtml();
     drawClocks();
   }
 
@@ -217,8 +217,22 @@
     return true;
   }
 
+  var banner = null;   // {big, small, kind} once the game is over
+  function bannerHtml() {
+    if (!banner) return '';
+    return '<div class="chess__banner chess__banner--' + banner.kind + '" role="status">' +
+      '<span class="chess__banner-big">' + banner.big + '</span><span class="chess__banner-small">' + banner.small + '</span></div>';
+  }
   function end(msg, result) {
-    over = true; stopClock(); send('stop'); status(msg); drawClocks();
+    over = true; stopClock(); send('stop'); status(msg);
+    var mate = game.isCheckmate();
+    banner = {
+      kind: result === 'w' ? 'win' : result === 'l' ? 'loss' : 'draw',
+      big: mate ? T('¡Jaque mate!', 'Checkmate!') : result === 'd' ? T('Tablas', 'Draw') :
+        result === 'w' ? T('¡Ganaste!', 'You win!') : T('Gana el bot', 'The bot wins'),
+      small: msg
+    };
+    render(); drawClocks();
     if (result && started) { var r = record(); r[result] += 1; saveRecord(r); }   // a game counts once a move was made
     drawRecord();
   }

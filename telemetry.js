@@ -2,8 +2,9 @@
    Easter egg: telemetry mode. ↑↑↓↓←→←→BA on any page (Esc or the code again
    to leave). A race-engineer HUD reads the visitor, live: scroll speed, pointer
    speed, frame rate, connection, time on the page, with a scrolling trace.
-   On the landing page the Nürburgring car goes on a hot lap (8× speed) and
-   every lap is timed, with the best one kept.
+   A circuit is drawn (behind the landing hero, or around the screen on any
+   other page) and the Elyos and MadRams cars, seen from above, race on it;
+   every lap of each car is timed, with its best kept.
    ========================================================================== */
 (function () {
   'use strict';
@@ -41,7 +42,7 @@
   var scrollV = 0, lastY = window.scrollY, lastT = performance.now();
   var ptrV = 0, lastPx = null, lastPt = 0;
   var frames = 0, fps = 0, fpsT = performance.now(), t0 = performance.now();
-  var trace = [], lapNow = 0, lastLap = null, bestLap = null;
+  var trace = [];
 
   window.addEventListener('pointermove', function (e) {
     var now = performance.now();
@@ -52,19 +53,12 @@
     lastPx = [e.clientX, e.clientY]; lastPt = now;
   }, { passive: true });
 
-  document.addEventListener('circuit:lap', function (e) {
-    if (!on) return;
-    lastLap = e.detail.ms;
-    if (bestLap === null || lastLap < bestLap) bestLap = lastLap;
-    lapNow = performance.now();
-  });
 
   function toggle() {
     on = !on;
     document.documentElement.classList.toggle('telemetry', on);
-    window.circuitSpeed = on ? 8 : 1;
-    if (on) { build(); t0 = lapNow = performance.now(); raf = requestAnimationFrame(tick); }
-    else { cancelAnimationFrame(raf); if (hud) hud.remove(); hud = null; }
+    if (on) { build(); buildTrack(); t0 = performance.now(); raf = requestAnimationFrame(tick); }
+    else { cancelAnimationFrame(raf); if (hud) hud.remove(); hud = null; dropTrack(); }
   }
 
   function build() {
@@ -76,7 +70,7 @@
       '<button class="tele__x" type="button" aria-label="' + T('Salir', 'Exit') + '">×</button></p>' +
       row('scroll', T('SCROLL', 'SCROLL'), 'px/s') + row('ptr', T('PUNTERO', 'POINTER'), 'px/s') +
       row('fps', 'FPS', 'Hz') + row('net', T('ENLACE', 'LINK'), '') + row('time', T('EN PÁGINA', 'ON PAGE'), '') +
-      (document.querySelector('.about__circuit') ? row('lap', T('VUELTA', 'LAP'), '') + row('last', T('ÚLTIMA', 'LAST'), '') + row('best', T('MEJOR', 'BEST'), '') : '') +
+      row('elyos', 'ELYOS', '') + row('madrams', 'MADRAMS', '') +
       '<canvas class="tele__trace" width="240" height="56"></canvas>' +
       '<p class="tele__foot">' + T('Esc para salir', 'Esc to exit') + '</p>';
     document.body.appendChild(hud);
@@ -107,7 +101,7 @@
     set('net', c && c.effectiveType ? c.effectiveType.toUpperCase() + (c.downlink ? ' · ' + c.downlink + ' Mb/s' : '') : '—');
     var on_ = (now - t0) / 1000;
     set('time', Math.floor(on_ / 60) + ':' + String(Math.floor(on_ % 60)).padStart(2, '0'));
-    set('lap', fmt(now - lapNow)); set('last', fmt(lastLap)); set('best', fmt(bestLap));
+    race(now);
     drawTrace();
     raf = requestAnimationFrame(tick);
   }
@@ -125,4 +119,94 @@
     }
     g.stroke();
   }
+  /* ---- The race: a closed circuit and two cars on it ---------------------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var track = null, path = null, len = 0, cars = [], lastNow = 0;
+  var CARS = [
+    { id: 'elyos', src: 'assets/eggs/elyos-top.webp', w: 64, ratio: 68 / 222, lap: 6.8, lane: -10 },
+    { id: 'madrams', src: 'assets/eggs/madrams-top.webp', w: 46, ratio: 178 / 222, lap: 7.4, lane: 10 }
+  ];
+
+  /* closed Catmull-Rom through the points, as cubic Béziers */
+  function loop(pts) {
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1], n = pts.length;
+    for (var i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6) + ' ' +
+        (p2[0] - (p3[0] - p1[0]) / 6) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6) + ' ' + p2[0] + ' ' + p2[1];
+    }
+    return d + 'Z';
+  }
+
+  /* below the sticky header (60px) in both */
+  var HERO_PTS = [[0.04, 0.58], [0.07, 0.24], [0.3, 0.15], [0.46, 0.3], [0.6, 0.15], [0.9, 0.17],
+    [0.97, 0.46], [0.9, 0.86], [0.66, 0.93], [0.5, 0.76], [0.32, 0.93], [0.09, 0.9]];
+  var EDGE_PTS = [[0.03, 0.52], [0.04, 0.18], [0.2, 0.12], [0.5, 0.13], [0.8, 0.12], [0.96, 0.18],
+    [0.97, 0.52], [0.96, 0.88], [0.8, 0.95], [0.5, 0.94], [0.2, 0.95], [0.04, 0.88]];
+
+  function buildTrack() {
+    dropTrack();
+    var hero = document.querySelector('.hero');
+    var host = hero || document.body;
+    var W = hero ? hero.offsetWidth : window.innerWidth, H = hero ? hero.offsetHeight : window.innerHeight;
+    track = document.createElementNS(NS, 'svg');
+    track.setAttribute('class', 'race' + (hero ? ' race--hero' : ' race--screen'));
+    track.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    track.setAttribute('aria-hidden', 'true');
+    var pts = (hero ? HERO_PTS : EDGE_PTS).map(function (q) { return [Math.round(q[0] * W), Math.round(q[1] * H)]; });
+    var d = loop(pts);
+    ['race__kerb', 'race__asphalt', 'race__line'].forEach(function (c) {
+      var e = document.createElementNS(NS, 'path');
+      e.setAttribute('d', d); e.setAttribute('class', c); track.appendChild(e);
+      if (c === 'race__asphalt') path = e;
+    });
+    var flag = document.createElementNS(NS, 'rect');
+    flag.setAttribute('x', pts[0][0] - 14); flag.setAttribute('y', pts[0][1] - 2);
+    flag.setAttribute('width', 28); flag.setAttribute('height', 4); flag.setAttribute('class', 'race__start');
+    track.appendChild(flag);
+    if (hero) hero.classList.add('has-race');
+    host.insertBefore(track, host.firstChild);
+    len = path.getTotalLength();
+    var now = performance.now();
+    cars = CARS.map(function (c, i) {
+      var img = document.createElementNS(NS, 'image');
+      img.setAttribute('href', c.src); img.setAttribute('width', c.w); img.setAttribute('height', c.w * c.ratio);
+      img.setAttribute('class', 'race__car');
+      track.appendChild(img);
+      return { c: c, el: img, s: i * 30, lapStart: now, speed: len / c.lap, best: null };
+    });
+    lastNow = now;
+  }
+  function dropTrack() {
+    if (track) track.remove();
+    var hero = document.querySelector('.hero.has-race');
+    if (hero) hero.classList.remove('has-race');
+    track = null; cars = [];
+  }
+
+  function race(now) {
+    if (!track) return;
+    var dt = Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
+    for (var i = 0; i < cars.length; i++) {
+      var k = cars[i];
+      k.s += k.speed * dt;
+      if (k.s >= len) {
+        k.s -= len;
+        var ms = now - k.lapStart; k.lapStart = now;
+        if (k.best === null || ms < k.best) k.best = ms;
+        k.speed = len / (k.c.lap * (0.95 + Math.random() * 0.1));   // every lap a little different
+      }
+      var a = path.getPointAtLength(k.s), b = path.getPointAtLength((k.s + 4) % len);
+      var ang = Math.atan2(b.y - a.y, b.x - a.x), nx = -Math.sin(ang), ny = Math.cos(ang);
+      var x = a.x + nx * k.c.lane, y = a.y + ny * k.c.lane, w = k.c.w, h = w * k.c.ratio;
+      k.el.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' +
+        (ang * 180 / Math.PI).toFixed(1) + ') translate(' + (-w / 2) + ' ' + (-h / 2) + ')');
+      set(k.c.id, fmt(now - k.lapStart) + (k.best !== null ? ' · ' + fmt(k.best) : ''));
+    }
+  }
+  var raceTimer = null;
+  window.addEventListener('resize', function () {
+    if (!on) return;
+    clearTimeout(raceTimer); raceTimer = setTimeout(buildTrack, 200);
+  });
 })();
