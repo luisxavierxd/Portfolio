@@ -30,3 +30,7 @@ review/
 Thumbs.db
 .vscode/
 .idea/
+
+# development notes and build tooling stay local (the Unreal tooling lives in its own public repo)
+pipeline/
+tools/
