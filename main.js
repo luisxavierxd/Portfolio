@@ -49,22 +49,25 @@
       'meta.title.hobbies': 'Fuera del tablero — Luis Xavier García Pimentel Ascencio',
       'hobbies.title': 'Fuera del tablero',
       'hobbies.lede': 'Lo que hago cuando no estoy construyendo robots. Algunos de los de la rama tienen algo que contarte.',
-      'hobbies.reading.line': 'Lo que leo lo trae el de la rama.',
+      'hobbies.reading.line': 'Fantasía y mundos enormes. Lo que leo lo trae el de la rama.',
       'hobbies.bird.aria': '¿Qué está cantando?',
       'hobbies.tree.k': 'Mi árbol favorito:',
       'hobbies.tree.v': 'la lluvia de oro.',
       'hobbies.bird.title': 'En la rama de arriba, cantando',
+      'hobbies.climbing.line': 'Resolver un problema con las manos, un movimiento a la vez.',
+      'hobbies.hiking.line': 'Subir sin prisa para ver qué hay del otro lado.',
+      'hobbies.inventing.line': 'Construir lo que todavía no existe, aunque nadie lo haya pedido.',
       'hobbies.reader.aria': '¿Qué está leyendo?',
       'hobbies.reader.title': 'En la rama, leyendo',
       'hobbies.reader.lotr': 'El universo de El Señor de los Anillos',
       'hobbies.reader.yankee': 'Un yanqui en la corte del rey Arturo',
       'hobbies.reader.frieren': 'Frieren',
       'hobbies.chess': 'Ajedrez',
-      'hobbies.chess.line': 'Bullet, ~2275 en Lichess.',
+      'hobbies.chess.line': 'Bullet 1+0: un minuto para pensar. ~2275 en Lichess.',
       'hobbies.climbing': 'Escalada',
       'hobbies.hiking': 'Senderismo',
       'hobbies.reading': 'Leer',
-      'hobbies.hema.line': 'Historical European Martial Arts.',
+      'hobbies.hema.line': 'Historical European Martial Arts: esgrima histórica sacada de manuales antiguos.',
       'hobbies.inventing': 'Inventar e ingenierías',
       'egg.circuit': 'Fuera del tablero: aficiones',
       'egg.chess': 'Juega bullet 1+0 contra un bot de ~2275',
@@ -457,22 +460,25 @@
       'meta.title.hobbies': 'Off the board — Luis Xavier García Pimentel Ascencio',
       'hobbies.title': 'Off the board',
       'hobbies.lede': 'What I do when I am not building robots. A couple of the ones on the branch have something to tell you.',
-      'hobbies.reading.line': 'The one on the branch knows what I read.',
+      'hobbies.reading.line': 'Fantasy and huge worlds. The one on the branch knows what I read.',
       'hobbies.bird.aria': 'What is it singing?',
       'hobbies.tree.k': 'My favourite tree:',
       'hobbies.tree.v': 'the golden shower tree.',
       'hobbies.bird.title': 'On the upper branch, singing',
+      'hobbies.climbing.line': 'Solving a problem with your hands, one move at a time.',
+      'hobbies.hiking.line': 'Climbing without hurry to see what is on the other side.',
+      'hobbies.inventing.line': 'Building what does not exist yet, even if nobody asked for it.',
       'hobbies.reader.aria': 'What is it reading?',
       'hobbies.reader.title': 'On the branch, reading',
       'hobbies.reader.lotr': 'The Lord of the Rings universe',
       'hobbies.reader.yankee': 'A Connecticut Yankee in King Arthur’s Court',
       'hobbies.reader.frieren': 'Frieren',
       'hobbies.chess': 'Chess',
-      'hobbies.chess.line': 'Bullet, ~2275 on Lichess.',
+      'hobbies.chess.line': 'Bullet 1+0: one minute to think. ~2275 on Lichess.',
       'hobbies.climbing': 'Climbing',
       'hobbies.hiking': 'Hiking',
       'hobbies.reading': 'Reading',
-      'hobbies.hema.line': 'Historical European Martial Arts.',
+      'hobbies.hema.line': 'Historical European Martial Arts: historical fencing taken from old manuals.',
       'hobbies.inventing': 'Inventing and tinkering',
       'egg.circuit': 'Off the board: hobbies',
       'egg.chess': 'Play 1+0 bullet against a ~2275 bot',
@@ -1577,6 +1583,11 @@
         }
       },
       result: { es: '4.º · Endurance · Baja SAE Oregon', en: '4th · Endurance · Baja SAE Oregon' },
+      model: {
+        src: 'assets/3d/madrams-car.glb',
+        alt: { es: 'Modelo 3D del coche Baja de MadRams (SolidWorks), del curso de CAD avanzado.', en: 'MadRams Baja car 3D model (SolidWorks), from the advanced CAD course.' },
+        credit: { es: 'Modelo del curso de CAD avanzado de MadRams', en: 'Model from the MadRams advanced CAD course' }
+      },
       modules: [
         {
           name: { es: 'Radio y protocolo', en: 'Radio & protocol' },
@@ -1586,7 +1597,7 @@
             en: 'Binary TDM: Route 0x55 @5 Hz (19 B) + Status 0xAA @1 Hz (39 B). ToA extrapolated and validated against the slot; IFT-008-2015 and FCC §15.247 compliant. The ~1 A TX spike was diagnosed as a sag risk and mitigated with a capacitor, not a bigger buck.'
           },
           chips: ['TDM', 'LoRa/SX1262', 'IFT-008-2015', 'FCC §15.247'],
-          status: 'design'
+          status: 'integration'
         },
         {
           name: { es: 'Suspensión', en: 'Suspension' },
@@ -1620,8 +1631,8 @@
         }
       ],
       state: {
-        es: 'La suspensión ya está montada en el coche. El resto está diseñado y documentado, con hardware pendiente de comprar y validar. Lo único citable como resultado es el 4.º lugar en Endurance, Baja SAE Oregon.',
-        en: 'The suspension sensing is already mounted on the car. The rest is designed and documented, with hardware still to buy and validate. The only citable result is 4th place in Endurance, Baja SAE Oregon.'
+        es: 'La radio y la suspensión ya están montadas en el coche. El resto está diseñado y documentado, con hardware pendiente de comprar y validar. Lo único citable como resultado es el 4.º lugar en Endurance, Baja SAE Oregon.',
+        en: 'The radio and the suspension sensing are already mounted on the car. The rest is designed and documented, with hardware still to buy and validate. The only citable result is 4th place in Endurance, Baja SAE Oregon.'
       },
       doc: { url: 'https://balsam-ringer-081.notion.site/797b2fdbb6b982669b6981bc59cf0b23', label: 'default' }
     },
@@ -1768,6 +1779,28 @@
     actions.appendChild(docBtn);
     hero.appendChild(actions);
     root.appendChild(hero);
+
+    /* ---- Orbitable 3D model (vehicles that have one): drag to turn, wheel or
+       pinch to zoom, right-drag or two fingers to move. model-viewer is
+       defined by assets/3d/viewer.js, loaded only on vehicle pages. ---- */
+    if (v.model) {
+      var fig = make('figure', 'vmodel');
+      var mv = document.createElement('model-viewer');
+      mv.setAttribute('src', v.model.src);
+      mv.setAttribute('alt', vt(v.model.alt, lang));
+      ['camera-controls', 'auto-rotate', 'interaction-prompt'].forEach(function (a) { mv.setAttribute(a, a === 'interaction-prompt' ? 'auto' : ''); });
+      mv.setAttribute('auto-rotate-delay', '1500');
+      mv.setAttribute('rotation-per-second', '18deg');
+      mv.setAttribute('shadow-intensity', '1');
+      mv.setAttribute('environment-image', 'neutral');
+      mv.setAttribute('exposure', '1.05');
+      mv.setAttribute('camera-orbit', '35deg 72deg auto');
+      mv.setAttribute('loading', 'lazy');
+      fig.appendChild(mv);
+      fig.appendChild(make('figcaption', 'vmodel__cap',
+        vt(v.model.credit, lang) + ' · ' + (lang === 'en' ? 'drag to turn · scroll to zoom · right-drag to move' : 'arrastra para girar · rueda para acercar · clic derecho para mover')));
+      root.appendChild(fig);
+    }
 
     /* ---- Board: one module per subsystem ---- */
     var board = make('section', 'section');

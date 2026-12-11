@@ -3149,7 +3149,7 @@ html.from-door--done body::after { opacity: 0; }
 .hobbies {
   max-width: var(--measure);
   margin-inline: auto;
-  padding: var(--s6) var(--pad-x) var(--s5);
+  padding: var(--s5) var(--pad-x) var(--s4);
 }
 .hobbies__head,
 .hobby {
@@ -3171,7 +3171,7 @@ html.from-door--done body::after { opacity: 0; }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--s4);
-  margin: var(--s6) 0 0;
+  margin: var(--s4) 0 0;
   padding: 0;
   list-style: none;
   max-width: 760px;
@@ -3187,7 +3187,7 @@ html.from-door--done body::after { opacity: 0; }
   stroke-linejoin: round;
 }
 .hobby__name { margin: var(--s3) 0 0; font-family: var(--font-mono); font-size: var(--t-xl); color: var(--text); }
-.hobby__line { margin: var(--s2) 0 0; color: var(--dim-strong); font-size: var(--t-md); }
+.hobby__line { margin: var(--s2) 0 0; color: var(--dim-strong); font-size: var(--t-sm); line-height: 1.45; }
 .hobby__link { display: inline-block; margin-top: var(--s3); font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ch-amber); }
 
 /* The lap beside Sobre mí is the hidden door to Fuera del tablero */
@@ -3366,7 +3366,7 @@ html.telemetry .about__circuit .circuit__car { r: 5; filter: drop-shadow(0 0 6px
 }
 
 /* line drawings so the hobby cards are not empty */
-.hobby { position: relative; overflow: hidden; padding-bottom: 72px !important; }
+.hobby { position: relative; overflow: hidden; padding-bottom: 54px !important; }
 body:has(main.exterior) .site-footer, body:has(main.exterior)::after { display: none; }   /* the site glow runs 300px below the page */
 main.exterior { min-height: calc(100svh - 59px); }
 .hobby > :not(.hobby__art) { position: relative; z-index: 1; }
@@ -3375,7 +3375,7 @@ main.exterior { min-height: calc(100svh - 59px); }
   right: 10px;
   bottom: 10px;
   width: auto;
-  height: 60px;
+  height: 46px;
   fill: none;
   stroke: var(--ch-amber);
   stroke-width: 1.6;
@@ -3386,3 +3386,21 @@ main.exterior { min-height: calc(100svh - 59px); }
 }
 .hobby__art .f { fill: color-mix(in srgb, var(--ch-amber) 35%, transparent); stroke: none; }
 .hobby:hover .hobby__art { opacity: 0.8; transform: translateY(-2px); }
+
+/* Vehicle page: orbitable 3D model */
+.vmodel { box-sizing: border-box; max-width: var(--measure); margin: var(--s6) auto 0; padding-inline: var(--pad-x); }
+.vmodel model-viewer {
+  display: block;
+  width: 100%;
+  height: min(70vh, 560px);
+  background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--ch) 14%, transparent), transparent 70%), var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  --poster-color: transparent;
+  --progress-bar-color: var(--ch);
+}
+.vmodel__cap { margin-top: var(--s2); font-family: var(--font-mono); font-size: 12px; color: var(--dim-strong); }
+
+.reader__cover--b { fill: #5e1c1c; }
+.reader__spine { stroke: #2a0c0c; stroke-width: 1.6; stroke-linecap: round; }
+.reader__hand { fill: #2b1d0e; }

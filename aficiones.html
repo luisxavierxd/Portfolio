@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 <link id="fonts-css" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 
-<link rel="stylesheet" href="styles.css?v=20261211i">
+<link rel="stylesheet" href="styles.css?v=20261211m">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
@@ -76,14 +76,20 @@
             <path d="M39 63 L108 66"/>
             <path d="M108 66 L134 52 L160 64"/>
             <path d="M108 66 L140 70 L170 68"/>
-            <path d="M58 64 L54 50 L47 40"/>
-            <path d="M72 65 L72 50 L66 40"/>
+            <path d="M47 63 L56 54 L45 46"/>
+            <path d="M47 64 L56 72 L45 75"/>
           </g>
-          <g class="reader__book" transform="translate(0 4) rotate(-90 56 32) scale(0.9) translate(6.2 3.6)">
-            <path class="reader__cover" d="M30 30 L56 22 L82 30 L82 34 L56 26 L30 34 Z"/>
-            <path class="reader__leaf" d="M33 31 L56 24 L56 41 L35 46 Z"/>
-            <path class="reader__leaf reader__leaf--r" d="M56 24 L79 31 L77 46 L56 41 Z"/>
-            <path class="reader__lines" d="M38 34 L52 30 M38 38 L52 34 M60 30 L74 34 M60 34 L74 38"/>
+          <!-- Seen from above: the open book's back faces the camera, over the face, spine
+               along the body and a little narrower at the head end (tilted toward it);
+               one hand on each outer edge. -->
+          <g class="reader__book">
+            <path class="reader__leaf" d="M31 48.5 L51 45 L51 46.6 L31 49.8 Z"/>
+            <path class="reader__leaf" d="M31 71.5 L51 75 L51 73.4 L31 70.2 Z"/>
+            <path class="reader__cover" d="M31 49.8 L51 46.6 L51 60 L31 60 Z"/>
+            <path class="reader__cover reader__cover--b" d="M31 60 L51 60 L51 73.4 L31 70.2 Z"/>
+            <path class="reader__spine" d="M30.5 60 L51.5 60"/>
+            <circle class="reader__hand" cx="44" cy="46.6" r="2.6"/>
+            <circle class="reader__hand" cx="44" cy="74" r="2.6"/>
           </g>
         </svg>
       </button>
@@ -139,35 +145,38 @@
       <li class="hobby">
         <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10M8 18h8l-1-6 2-3-3-3 1-3H9l1 3-3 3 2 3z"/></svg>
         <h2 class="hobby__name" data-i18n="hobbies.chess">Ajedrez</h2>
-        <p class="hobby__line" data-i18n="hobbies.chess.line">Bullet, ~2275 en Lichess.</p>
+        <p class="hobby__line" data-i18n="hobbies.chess.line">Bullet 1+0: un minuto para pensar. ~2275 en Lichess.</p>
         <a class="hobby__link" href="https://lichess.org/@/luisxavierxd" target="_blank" rel="noopener noreferrer">lichess.org/@/luisxavierxd</a>
         <svg class="hobby__art" viewBox="0 0 120 72" aria-hidden="true"><rect x="40" y="40" width="80" height="30"/><path d="M40 55h80M60 40v30M80 40v30M100 40v30"/><path class="f" d="M40 40h20v15H40zM80 40h20v15H80zM60 55h20v15H60zM100 55h20v15h-20z"/><path d="M14 68h22M16 64h18l-2-14 6-6-4-10-6-2-2-4-3 4-8 6 1 4 6-2-4 10z"/></svg>
       </li>
       <li class="hobby">
         <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21l5-9 3 4 2-3 4 8M9 7a2 2 0 1 0 0-.1M12 3l2 4"/></svg>
         <h2 class="hobby__name" data-i18n="hobbies.climbing">Escalada</h2>
+        <p class="hobby__line" data-i18n="hobbies.climbing.line">Resolver un problema con las manos, un movimiento a la vez.</p>
         <svg class="hobby__art" viewBox="0 0 120 72" aria-hidden="true"><path d="M30 70L44 4M44 4L118 4"/><circle cx="60" cy="16" r="4"/><circle cx="82" cy="28" r="5"/><circle cx="64" cy="40" r="3.5"/><circle cx="96" cy="48" r="4.5"/><circle cx="76" cy="60" r="4"/><circle cx="104" cy="20" r="3"/><path stroke-dasharray="3 3" d="M60 16L82 28L64 40L96 48L76 60"/></svg>
       </li>
       <li class="hobby">
         <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8M13 5a1.5 1.5 0 1 0 0-.1M12 8l-1 4 2 3"/></svg>
         <h2 class="hobby__name" data-i18n="hobbies.hiking">Senderismo</h2>
+        <p class="hobby__line" data-i18n="hobbies.hiking.line">Subir sin prisa para ver qué hay del otro lado.</p>
         <svg class="hobby__art" viewBox="0 0 120 72" aria-hidden="true"><path d="M0 70L30 30L46 46L70 12L94 40L106 30L120 46"/><path stroke-dasharray="2 4" d="M10 70Q30 60 40 52T62 34T70 14"/><path d="M70 12V2l9 3-9 3"/></svg>
       </li>
       <li class="hobby">
         <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg>
         <h2 class="hobby__name" data-i18n="hobbies.reading">Leer</h2>
-        <p class="hobby__line" data-i18n="hobbies.reading.line">Lo que leo lo trae el de la rama.</p>
+        <p class="hobby__line" data-i18n="hobbies.reading.line">Fantasía y mundos enormes. Lo que leo lo trae el de la rama.</p>
         <svg class="hobby__art" viewBox="0 0 120 72" aria-hidden="true"><path d="M30 68h80M34 68V56h70v12M38 56V46h62v10M32 46V36h74v10"/><path d="M84 36V20l14-4v20M84 20l-14-4v20"/><path d="M50 62h20M46 51h30M42 41h26"/></svg>
       </li>
       <li class="hobby">
         <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L18 6M15 3l6 6M5 17l2 2M3 21l2-2M18 6l1-3 2 2-3 1"/></svg>
         <h2 class="hobby__name">HEMA</h2>
-        <p class="hobby__line" data-i18n="hobbies.hema.line">Historical European Martial Arts.</p>
+        <p class="hobby__line" data-i18n="hobbies.hema.line">Historical European Martial Arts: esgrima histórica sacada de manuales antiguos.</p>
         <svg class="hobby__art" viewBox="0 0 120 72" aria-hidden="true"><path d="M20 66L100 6M28 72l-14-14M10 70l8-8"/><path d="M100 66L20 6M92 72l14-14M110 70l-8-8"/><circle cx="60" cy="36" r="3"/></svg>
       </li>
       <li class="hobby">
         <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
         <h2 class="hobby__name" data-i18n="hobbies.inventing">Inventar e ingenierías</h2>
+        <p class="hobby__line" data-i18n="hobbies.inventing.line">Construir lo que todavía no existe, aunque nadie lo haya pedido.</p>
         <svg class="hobby__art" viewBox="0 0 120 72" aria-hidden="true"><circle cx="88" cy="38" r="14"/><circle cx="88" cy="38" r="5"/><path d="M88 18v-6M88 58v6M68 38h-6M108 38h6M74 24l-4-4M102 52l4 4M102 24l4-4M74 52l-4 4"/><path d="M20 66h20l10-10h10M20 54h14l6-6h12"/><circle cx="62" cy="56" r="2"/><circle cx="54" cy="48" r="2"/></svg>
       </li>
     </ul>
@@ -187,7 +196,7 @@
   <p class="footer__meta">© <span id="year"></span> · <span data-i18n="footer.tagline">sitio estático en GitHub Pages</span></p>
 </footer>
 
-<script src="main.js?v=20261211h" defer></script>
+<script src="main.js?v=20261211k" defer></script>
 <script src="telemetry.js?v=20261211e" defer></script>
 <script src="exterior.js?v=20261211e" defer></script>
 </body>

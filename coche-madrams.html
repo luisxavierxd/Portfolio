@@ -8,11 +8,12 @@
 
 <meta http-equiv="Content-Security-Policy"
       content="default-src 'self';
-               script-src 'self';
+               script-src 'self' 'wasm-unsafe-eval';
+               worker-src 'self' blob:;
                style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-               img-src 'self' data: https:;
+               img-src 'self' data: blob: https:;
                font-src 'self' https://fonts.gstatic.com;
-               connect-src 'self';">
+               connect-src 'self' blob: data:;">
 
 <meta property="og:title" data-i18n-content="meta.title.vehiculo.madrams" content="MadRams — Luis Xavier García Pimentel Ascencio">
 <meta property="og:description" content="Coche Baja SAE de MadRams: telemetría por radio LoRa, vuelta ideal en marco de Frenet y decisiones de ingeniería subsistema por subsistema.">
@@ -31,7 +32,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 <link id="fonts-css" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 
-<link rel="stylesheet" href="styles.css?v=20261211i">
+<link rel="stylesheet" href="styles.css?v=20261211m">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
@@ -79,7 +80,8 @@
   <p class="footer__meta">© <span id="year"></span> · <span data-i18n="footer.tagline">sitio estático en GitHub Pages</span></p>
 </footer>
 
-<script src="main.js?v=20261211h" defer></script>
+<script src="main.js?v=20261211k" defer></script>
+<script type="module" src="assets/3d/viewer.js"></script>
 <script src="telemetry.js?v=20261211e" defer></script>
 </body>
 </html>
