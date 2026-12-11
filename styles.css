@@ -2936,9 +2936,9 @@ body:has(.exterior) { background-color: #8fa7bb; }
   padding: var(--s5) var(--s6);
 }
 .story__title {
-  margin: var(--s4) 0 0;
+  margin: var(--s3) 0 0;
   font-family: var(--font-mono);
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-size: clamp(2rem, 4vw, 2.8rem);
   letter-spacing: -0.02em;
   color: var(--text);
 }
@@ -3071,36 +3071,36 @@ html.from-door--done body::after { opacity: 0; }
 .egg-list {
   position: fixed;
   z-index: 2;
-  width: min(92vw, 400px);
-  padding: var(--s4) var(--s5);
+  width: min(92vw, 340px);
+  padding: var(--s3) var(--s4);
   background: rgb(10 14 20 / 0.86);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid rgb(255 214 120 / 0.35);
   border-radius: var(--r-lg);
 }
-.egg-list--reader { right: 4vw; bottom: 36vh; }
-.egg-list--bird { right: 4vw; top: 33vh; }
+.egg-list--reader, .egg-list--bird { right: 11vw; top: 41vh; }   /* between the two branches */
 .egg-list__title { margin: 0 0 var(--s3); font-family: var(--font-mono); font-size: var(--t-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ch-amber); }
 .egg-list__items { margin: 0; padding: 0; list-style: none; counter-reset: egg; }
 .egg-list__items li {
   counter-increment: egg;
   display: grid;
-  grid-template-columns: 1.6em 1fr;
+  grid-template-columns: 1.6em 1fr auto;
+  align-items: baseline;
   column-gap: var(--s2);
-  padding: 5px 0;
+  padding: 4px 0;
   border-top: 1px solid rgb(255 255 255 / 0.08);
 }
 .egg-list__items li:first-child { border-top: 0; }
-.egg-list__items li::before { content: counter(egg, decimal-leading-zero); grid-row: span 2; font-family: var(--font-mono); font-size: 11px; line-height: 1.9; color: var(--ch-amber); }
+.egg-list__items li::before { content: counter(egg, decimal-leading-zero); font-family: var(--font-mono); font-size: 11px; color: var(--ch-amber); }
 .egg-list__items li > span:first-child { color: var(--text); line-height: 1.35; }
-.egg-list__items li > span:last-child { font-size: var(--t-sm); color: var(--dim-strong); }
+.egg-list__items li > span:last-child { font-size: 12px; color: var(--dim-strong); text-align: right; }
 .egg-list__items li > span:last-child:empty { display: none; }
 
 .bird {
   position: absolute;
-  left: 77.6%;
-  top: 14.8%;
+  left: 80.4%;
+  top: 19.6%;
   width: 3.8%;
   padding: 0;
   background: none;
@@ -3149,7 +3149,7 @@ html.from-door--done body::after { opacity: 0; }
 .hobbies {
   max-width: var(--measure);
   margin-inline: auto;
-  padding: var(--s7) var(--pad-x) 40vh;
+  padding: var(--s6) var(--pad-x) var(--s5);
 }
 .hobbies__head,
 .hobby {
@@ -3159,11 +3159,11 @@ html.from-door--done body::after { opacity: 0; }
   border: 1px solid rgb(255 255 255 / 0.08);
   border-radius: var(--r-lg);
 }
-.hobbies__head { display: inline-block; padding: var(--s5) var(--s6); }
+.hobbies__head { display: inline-block; padding: var(--s4) var(--s5); }
 .hobbies__title {
-  margin: var(--s4) 0 0;
+  margin: var(--s3) 0 0;
   font-family: var(--font-mono);
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-size: clamp(2rem, 4vw, 2.8rem);
   letter-spacing: -0.02em;
   color: var(--text);
 }
@@ -3176,7 +3176,7 @@ html.from-door--done body::after { opacity: 0; }
   list-style: none;
   max-width: 760px;
 }
-.hobby { padding: var(--s5); }
+.hobby { padding: var(--s4) var(--s5); }
 .hobby__icon {
   width: 28px;
   height: 28px;
@@ -3364,3 +3364,25 @@ html.telemetry .about__circuit .circuit__car { r: 5; filter: drop-shadow(0 0 6px
   56% { transform: translateX(calc(50vw - 40%)) translateY(0) rotate(0); }
   100% { transform: translateX(110vw); }
 }
+
+/* line drawings so the hobby cards are not empty */
+.hobby { position: relative; overflow: hidden; padding-bottom: 72px !important; }
+body:has(main.exterior) .site-footer, body:has(main.exterior)::after { display: none; }   /* the site glow runs 300px below the page */
+main.exterior { min-height: calc(100svh - 59px); }
+.hobby > :not(.hobby__art) { position: relative; z-index: 1; }
+.hobby__art {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: auto;
+  height: 60px;
+  fill: none;
+  stroke: var(--ch-amber);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.42;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.hobby__art .f { fill: color-mix(in srgb, var(--ch-amber) 35%, transparent); stroke: none; }
+.hobby:hover .hobby__art { opacity: 0.8; transform: translateY(-2px); }
