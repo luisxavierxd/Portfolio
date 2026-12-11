@@ -193,7 +193,7 @@
       img.setAttribute('href', c.src); img.setAttribute('width', c.w); img.setAttribute('height', c.w * c.ratio);
       img.setAttribute('class', 'race__car');
       track.appendChild(img);
-      return { c: c, el: img, s: i * 30, lapStart: now, speed: len / c.lap, best: null };
+      return { c: c, el: img, s: i * 30, lapStart: now, base: len / c.lap, pace: 0.9 + Math.random() * 0.2, push: 1, laps: 0, total: 0 };
     });
     lastNow = now;
   }
@@ -209,19 +209,22 @@
     var dt = Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
     for (var i = 0; i < cars.length; i++) {
       var k = cars[i];
-      k.s += k.speed * dt;
+      /* random pace: a new rhythm every lap (±12 %) and a drift inside the lap (±15 %),
+         so the two cars swap places instead of running in lockstep */
+      k.push = Math.min(1.15, Math.max(0.85, k.push + (Math.random() - 0.5) * 0.06));
+      k.s += k.base * k.pace * k.push * dt;
       if (k.s >= len) {
         k.s -= len;
-        var ms = now - k.lapStart; k.lapStart = now;
-        if (k.best === null || ms < k.best) k.best = ms;
-        k.speed = len / (k.c.lap * (0.95 + Math.random() * 0.1));   // every lap a little different
+        k.total += now - k.lapStart; k.laps += 1; k.lapStart = now;
+        k.pace = 0.88 + Math.random() * 0.24;
       }
       var a = path.getPointAtLength(k.s), b = path.getPointAtLength((k.s + 4) % len);
       var ang = Math.atan2(b.y - a.y, b.x - a.x), nx = -Math.sin(ang), ny = Math.cos(ang);
       var x = a.x + nx * k.c.lane, y = a.y + ny * k.c.lane, w = k.c.w, h = w * k.c.ratio;
       k.el.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' +
         (ang * 180 / Math.PI).toFixed(1) + ') translate(' + (-w / 2) + ' ' + (-h / 2) + ')');
-      set(k.c.id, fmt(now - k.lapStart) + (k.best !== null ? ' · ' + fmt(k.best) : ''));
+      // current lap, then the time accumulated over the laps already done (and how many)
+      set(k.c.id, fmt(now - k.lapStart) + ' · ' + T('V', 'L') + k.laps + ' ' + fmt(k.total));
     }
   }
   var raceTimer = null;
