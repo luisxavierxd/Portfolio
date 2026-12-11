@@ -3038,23 +3038,51 @@ html.from-door--done body::after { opacity: 0; }
 .reader {
   position: absolute;
   left: 68%;
-  top: 70.5%;
+  top: 68.6%;
   width: 17%;
-  overflow: visible;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
   transform: rotate(3deg);
-  transform-origin: 20% 50%;
+  transform-origin: 20% 70%;
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
 }
+.reader svg { display: block; width: 100%; overflow: visible; }
+.reader:hover, .reader:focus-visible { filter: drop-shadow(0 0 8px rgb(255 214 120 / 0.9)); }
+.reader:focus-visible { outline: none; }
 .reader__body { stroke: #2b1d0e; stroke-width: 4.2; }
 .reader__body circle { fill: #f5e6b8; }
-.reader__cover { fill: #8b2f2f; }
-.reader__page { fill: #f8f1dc; transform-origin: 66px 12px; }
+.reader__cover { fill: #7a2626; stroke: #3d1212; stroke-width: 1; }
+.reader__leaf { fill: #fbf6e6; stroke: #b9a77a; stroke-width: 0.8; }
+.reader__lines { fill: none; stroke: #9a8a66; stroke-width: 0.9; stroke-linecap: round; }
+.reader__leaf--r { transform-origin: 56px 32px; }
 @media (prefers-reduced-motion: no-preference) {
-  .reader__body { animation: reader-breathe 4.5s ease-in-out infinite; transform-origin: 80px 50px; }
-  .reader__page { animation: reader-page 9s ease-in-out infinite; }
+  .reader__body { animation: reader-breathe 4.5s ease-in-out infinite; transform-origin: 80px 64px; }
+  .reader__leaf--r { animation: reader-page 9s ease-in-out infinite; }
 }
-@keyframes reader-breathe { 50% { transform: translateY(-0.6px) scaleY(1.01); } }
-@keyframes reader-page { 0%, 85%, 100% { transform: none; } 92% { transform: scaleX(-0.6); } }
+@keyframes reader-breathe { 50% { transform: translateY(-0.6px); } }
+@keyframes reader-page { 0%, 86%, 100% { transform: none; } 92% { transform: scaleX(-1); } }
+
+/* the scene takes clicks (the reader); the text column only on its panels */
+.exterior__scene { z-index: 0; }
+.hobbies { position: relative; z-index: 1; pointer-events: none; }
+.hobbies__head, .hobby { pointer-events: auto; }
+.reader-list {
+  position: fixed;
+  right: 4vw;
+  bottom: 36vh;   /* above the reader, not over it */
+  z-index: 2;
+  max-width: 320px;
+  padding: var(--s4) var(--s5);
+  background: rgb(10 14 20 / 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 214 120 / 0.35);
+  border-radius: var(--r-lg);
+}
+.reader-list__title { margin: 0 0 var(--s2); font-family: var(--font-mono); font-size: var(--t-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ch-amber); }
+.reader-list ul { margin: 0; padding-left: 1.1em; color: var(--text); line-height: 1.7; }
 
 .hobbies {
   max-width: var(--measure);

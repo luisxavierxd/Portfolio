@@ -61,28 +61,45 @@
   <!-- Easter egg: reached only from the Nürburgring lap on the landing page. The work lives
        inside the site; this is outside it. The lake is a still from Unreal Engine 5.8
        (github.com/luisxavierxd/unreal-claude-engine); the reader on the branch is SVG. -->
-  <div class="exterior__scene" aria-hidden="true">
+  <div class="exterior__scene">
     <div class="exterior__stage">
       <img class="exterior__img" src="assets/lab/aficiones/lago-1280.webp"
            srcset="assets/lab/aficiones/lago-1280.webp 1280w, assets/lab/aficiones/lago-2560.webp 2560w"
            sizes="100vw" alt="" decoding="async">
-      <!-- A stick figure lying on the branch with a book; slow breathing and a page turn. -->
-      <svg class="reader" viewBox="0 0 200 80" focusable="false">
-        <g class="reader__body" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="34" cy="38" r="9"/>
-          <path d="M43 42 L112 50"/>
-          <path d="M112 50 L140 40 L168 50"/>
-          <path d="M112 50 L146 56 L176 54"/>
-          <path class="reader__arm" d="M60 45 L52 30 L62 22"/>
-          <path d="M70 46 L74 33 L66 23"/>
-        </g>
-        <g class="reader__book">
-          <path class="reader__cover" d="M52 24 L66 12 L80 20 L66 32 Z"/>
-          <path class="reader__page" d="M66 12 L80 20 L72 26 L60 18 Z"/>
-        </g>
-      </svg>
+      <!-- A stick figure lying on its back along the branch, an open book held up over its face
+           with both hands. Click: what it is reading. -->
+      <button class="reader" type="button" aria-expanded="false" aria-controls="reader-list"
+              aria-label="¿Qué está leyendo?" data-i18n-aria="hobbies.reader.aria">
+        <svg viewBox="0 0 200 90" focusable="false" aria-hidden="true">
+          <g class="reader__body" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="30" cy="60" r="9"/>
+            <path d="M39 63 L108 66"/>
+            <path d="M108 66 L134 52 L160 64"/>
+            <path d="M108 66 L140 70 L170 68"/>
+            <path d="M58 64 L56 46 L44 34"/>
+            <path d="M72 65 L74 47 L66 33"/>
+          </g>
+          <g class="reader__book">
+            <path class="reader__cover" d="M30 30 L56 22 L82 30 L82 34 L56 26 L30 34 Z"/>
+            <path class="reader__leaf" d="M33 31 L56 24 L56 41 L35 46 Z"/>
+            <path class="reader__leaf reader__leaf--r" d="M56 24 L79 31 L77 46 L56 41 Z"/>
+            <path class="reader__lines" d="M38 34 L52 30 M38 38 L52 34 M60 30 L74 34 M60 34 L74 38"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </div>
+
+  <aside id="reader-list" class="reader-list" hidden>
+    <p class="reader-list__title" data-i18n="hobbies.reader.title">En la rama, leyendo</p>
+    <ul>
+      <li data-i18n="hobbies.reader.lotr">El universo de El Señor de los Anillos</li>
+      <li>Shadow Slave</li>
+      <li>Omniscient Reader</li>
+      <li data-i18n="hobbies.reader.yankee">Un yanqui en la corte del rey Arturo</li>
+      <li data-i18n="hobbies.reader.frieren">Frieren</li>
+    </ul>
+  </aside>
 
   <article class="hobbies" aria-labelledby="hobbies-heading">
     <header class="hobbies__head">

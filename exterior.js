@@ -22,6 +22,15 @@
     }
   } catch (e) { /* storage blocked: no light on arrival, nothing else changes */ }
 
+  var reader = document.querySelector('.reader'), list = document.getElementById('reader-list');
+  if (reader && list) {
+    reader.addEventListener('click', function () {
+      var open = list.hidden;
+      list.hidden = !open;
+      reader.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
   function ready() { document.querySelector('.exterior__scene').classList.add('is-ready'); }
   if (img.complete) ready(); else img.addEventListener('load', ready);
 
