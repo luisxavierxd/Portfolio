@@ -2890,33 +2890,6 @@ button:focus-visible,
    arriving (wider than the fallback) cannot re-wrap them and shift the page. */
 @media (max-width: 480px) { .hero__actions { flex-direction: column; align-items: flex-start; } }
 
-/* --------------------------------------------------------------------------
-   The Nordschleife lap moved into the hero: with the hero filling the first
-   screen, the column beside the thesis has room for it above the scope.
-   Phones keep it hidden, as before (no spare space there).
-   -------------------------------------------------------------------------- */
-
-@media (min-width: 940px) {
-  .hero__content { grid-row: 1 / span 2; align-self: center; }
-  .hero__circuit {
-    --ch: var(--ch-coche);
-    display: block;
-    grid-column: 2;
-    grid-row: 1;
-    align-self: end;
-    margin-bottom: var(--s5);
-    pointer-events: none;
-  }
-  .hero__circuit svg {
-    position: static;
-    display: block;
-    width: min(100%, 360px);
-    height: auto;
-    margin-inline: auto;
-    overflow: visible;
-  }
-  .hero .hero__scope { grid-row: 2; align-self: start; }
-}
 
 /* --------------------------------------------------------------------------
    Sobre mí — the exterior (exterior.js). The one page outside the lab: the
@@ -3127,13 +3100,91 @@ html.from-door--done body::after { opacity: 0; }
 .hobby__line { margin: var(--s2) 0 0; color: var(--dim-strong); font-size: var(--t-md); }
 .hobby__link { display: inline-block; margin-top: var(--s3); font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ch-amber); }
 
-/* The lap on the landing page is the door to it */
-.hero__circuit { pointer-events: auto; cursor: pointer; }
-.hero__circuit:hover .circuit__track,
-.hero__circuit:focus-visible .circuit__track { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ch) 70%, transparent)); }
-.hero__circuit:focus-visible { outline: 2px solid var(--ch); outline-offset: 6px; border-radius: var(--r-md); }
+/* The lap beside Sobre mí is the hidden door to Fuera del tablero */
+a.about__circuit { text-decoration: none; }
+a.about__circuit svg { pointer-events: auto; cursor: pointer; }
+a.about__circuit:hover .circuit__track,
+a.about__circuit:focus-visible .circuit__track { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ch) 70%, transparent)); }
+a.about__circuit:focus-visible { outline: none; }
+a.about__circuit:focus-visible svg { outline: 2px solid var(--ch); outline-offset: 6px; border-radius: var(--r-md); }
 
-/* Sobre mí back on the landing page, without the lap column */
-@media (min-width: 1100px) {
-  .section--about { grid-template-columns: minmax(0, 1fr); }
+/* --------------------------------------------------------------------------
+   Easter egg: the knight beside "Habilidades" opens 1+0 bullet vs a bot.
+   -------------------------------------------------------------------------- */
+
+.chess-egg {
+  margin-left: var(--s2);
+  padding: 0 4px;
+  font-size: 1rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--dim-strong) 55%, transparent);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s var(--ease), transform 0.2s var(--ease);
 }
+.chess-egg:hover, .chess-egg:focus-visible { color: var(--ch-amber); transform: translateY(-1px) rotate(-8deg); }
+
+dialog.chess {
+  width: min(92vw, 520px);
+  padding: var(--s4);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+}
+dialog.chess::backdrop { background: rgb(5 8 12 / 0.72); }
+.chess__top, .chess__bottom { display: flex; align-items: center; gap: var(--s3); margin: var(--s2) 0; }
+.chess__who, .chess__status { flex: 1; font-family: var(--font-mono); font-size: var(--t-sm); color: var(--dim-strong); }
+.chess__clock {
+  min-width: 4.6em;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  text-align: center;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+}
+.chess__clock.is-run { color: var(--bg); background: var(--ch-amber); border-color: var(--ch-amber); }
+.chess__clock.is-low.is-run { background: var(--ch-red); border-color: var(--ch-red); }
+.chess__close, .chess__again {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.chess__board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  font-size: clamp(1.6rem, 7vw, 2.6rem);
+  line-height: 1;
+}
+.sq--l { background: #d8c9a3; }
+.sq--d { background: #8a6f47; }
+.sq.is-last { box-shadow: inset 0 0 0 100px rgb(255 176 0 / 0.28); }
+.sq.is-sel { box-shadow: inset 0 0 0 100px rgb(255 176 0 / 0.5); }
+.sq.is-dot::after { content: ""; width: 26%; height: 26%; border-radius: 50%; background: rgb(20 20 20 / 0.35); }
+.sq.is-cap { box-shadow: inset 0 0 0 4px rgb(20 20 20 / 0.4); }
+.pc--w { color: #fff; text-shadow: 0 0 2px #000, 0 1px 1px #000; }
+.pc--b { color: #111; text-shadow: 0 0 1px #fff3; }
+.chess__note { margin: var(--s3) 0 0; font-size: var(--t-sm); color: var(--dim-strong); }
+.chess__note a { color: var(--ch-amber); }
