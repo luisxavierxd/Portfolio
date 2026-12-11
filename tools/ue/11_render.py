@@ -92,12 +92,18 @@ for shot, cfg in shots.items():
     aa.temporal_sample_count = 8
     aa.override_anti_aliasing = True
     aa.anti_aliasing_method = unreal.AntiAliasingMethod.AAM_NONE   # the temporal samples do the AA
-    aa.engine_warm_up_count = 90
+    aa.engine_warm_up_count = 400       # Nanite streams the fine detail in over real frames
     aa.render_warm_up_count = 32
     aa.use_camera_cut_for_warm_up = False
+    # wait for every streaming system (Nanite pages, textures, virtual textures) before each frame:
+    # without it the 36 s render caught the terrain at its coarse root pages (faceted mountains)
+    go = c.find_or_add_setting_by_class(unreal.MoviePipelineGameOverrideSetting)
+    go.flush_streaming_managers = True
+    go.flush_grass_streaming = True
     cv = c.find_or_add_setting_by_class(unreal.MoviePipelineConsoleVariableSetting)
     for k, v in (("r.ViewDistanceScale", 4.0), ("foliage.LODDistanceScale", 4.0), ("r.Nanite.MaxPixelsPerEdge", 0.5),
-                 ("r.Shadow.Virtual.ResolutionLodBiasDirectional", -1.0), ("r.MotionBlurQuality", 0)):
+                 ("r.Shadow.Virtual.ResolutionLodBiasDirectional", -1.0), ("r.MotionBlurQuality", 0),
+                 ("r.VolumetricFog.GridPixelSize", 4), ("r.VolumetricFog.GridSizeZ", 128)):   # smooth fog, no blocks
         cv.add_or_update_console_variable(k, v)
     pe = unreal.MoviePipelinePostProcessPass  # noqa (keeps the import used if depth is removed)
     L.save_asset(c.get_path_name())

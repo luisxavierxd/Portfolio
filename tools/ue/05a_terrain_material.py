@@ -49,7 +49,43 @@ ME.connect_material_expressions(wp, "", nz, "Position")
 grass_a = rgb(0.09, 0.19, 0.03, -900, -500)    # deep lush green
 grass_b = rgb(0.13, 0.23, 0.035, -900, -400)   # close to grass_a: a hint of variation, not patches    # sunny yellow-green
 grass = lerp(grass_a, grass_b, nz, -700, -450)
-rock = rgb(0.10, 0.095, 0.12, -900, -200)      # dark violet-grey rock (reads light in sun)
+# --- rock: Poly Haven rock_face_03 (CC0), projected on three axes (no stretching on cliffs) ---
+ROCK = "E:/Portfolio/lab-src/tex/rock"
+def tex(name, normal=False):
+    path = f"/Game/Lab/Textures/{name}"
+    if not L.does_asset_exist(path):
+        t = unreal.AssetImportTask()
+        t.filename = f"{ROCK}/{name}.png"
+        t.destination_path = "/Game/Lab/Textures"
+        t.automated = True
+        t.save = True
+        at.import_asset_tasks([t])
+    import time
+    for _ in range(240):
+        a = unreal.load_asset(path)
+        if a:
+            break
+        time.sleep(0.5)
+    if normal:
+        a.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+        a.set_editor_property("srgb", False)
+        L.save_asset(path)
+    return a
+def world_aligned(func, texture, size_cm, x, y):
+    f = node(unreal.MaterialExpressionMaterialFunctionCall, x, y)
+    f.set_editor_property("material_function", unreal.load_asset(f"/Engine/Functions/Engine_MaterialFunctions01/Texturing/{func}"))
+    to = node(unreal.MaterialExpressionTextureObject, x - 250, y)
+    to.set_editor_property("texture", texture)
+    ME.connect_material_expressions(to, "", f, "TextureObject")
+    sz = node(unreal.MaterialExpressionConstant3Vector, x - 250, y + 120)
+    sz.set_editor_property("constant", unreal.LinearColor(size_cm, size_cm, size_cm, 1))
+    ME.connect_material_expressions(sz, "", f, "TextureSize")
+    return f
+rock_tex = world_aligned("WorldAlignedTexture", tex("T_Rock_D"), 1800.0, -1150, -250)
+rock_tint = rgb(0.42, 0.40, 0.46, -1150, -120)          # darker, cool violet cast over the photo rock
+rock = node(unreal.MaterialExpressionMultiply, -950, -200)
+ME.connect_material_expressions(rock_tex, "XYZ Texture", rock, "A")
+ME.connect_material_expressions(rock_tint, "", rock, "B")
 snow = rgb(0.95, 0.93, 0.98, -900, -100)
 
 slope = node(unreal.MaterialExpressionSmoothStep, -900, 300)   # 1 on flat ground
@@ -68,6 +104,12 @@ ME.connect_material_expressions(slope, "", snow_flat, "B")
 base = lerp(land, snow, snow_flat, -300, -200)
 ME.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
 ME.connect_material_property(const(0.92, -300, 100), "", unreal.MaterialProperty.MP_ROUGHNESS)
+# rock relief: world-aligned normal where it's steep, flat elsewhere (grass/snow keep vertex normals)
+rock_n = world_aligned("WorldAlignedNormal", tex("T_Rock_N", normal=True), 1800.0, -1150, 500)
+flat_n = rgb(0, 0, 1, -800, 650)
+nrm_l = lerp(rock_n, flat_n, slope, -400, 500)
+ME.connect_material_expressions(rock_n, "XYZ Texture", nrm_l, "A")
+ME.connect_material_property(nrm_l, "", unreal.MaterialProperty.MP_NORMAL)
 ME.recompile_material(mat)
 L.save_asset(MP)
 

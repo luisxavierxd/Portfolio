@@ -46,8 +46,14 @@ def height(x, y):
     rr = r + wob
     floor = noise.fractal(p * 4.0, 0.55, 2.0, 4) * 2.5 * smooth(R + 30, R + 200, r)
     slopes = smooth(R + 80, 1400, rr) ** 1.6 * 160 + noise.fractal(p * 2.5 + Vector((3, 3, 0)), 0.5, 2.0, 5) * 25 * smooth(500, 1200, rr)
-    ridge = noise.ridged_multi_fractal(p * 0.9 + Vector((7, 1, 0)), 1.0, 2.1, 6, 1.0, 2.0)
-    ring = smooth(1100, 2000, rr) * (1 - smooth(2900, 3400, rr) * 0.35) * (ridge * 560 + 180)
+    # 9 octaves: detail down to a few metres. With 6 the finest crease was ~27 m apart and the
+    # faces between creases were flat planes, which reads as low-poly from any distance.
+    ridge = noise.ridged_multi_fractal(p * 0.9 + Vector((7, 1, 0)), 1.0, 2.1, 9, 1.0, 2.0)
+    mount = smooth(1100, 2000, rr)
+    ring = mount * (1 - smooth(2900, 3400, rr) * 0.35) * (ridge * 560 + 180)
+    # fine erosion-like breakup on the range only (gullies, ledges), 8-60 m wavelengths
+    ring += mount * (noise.fractal(p * 18.0 + Vector((1, 7, 0)), 0.6, 2.2, 5) * 9.0
+                     + abs(noise.noise(p * 45.0)) * 3.5)
     # a clean step through the waterline: bed at -LAKE_DEPTH, bank rising to +0.4 m within 25 m
     basin = -LAKE_DEPTH * (1 - smooth(R * 0.55, R, r))
     shore = -1.6 * (1 - smooth(R - 5, R + 25, r)) + 0.4 * smooth(R, R + 25, r)
