@@ -149,8 +149,8 @@
 
       'cat.ia.name': 'LLM / Orquestación',
       'cat.ia.line': 'Orquestar el modelo, no reemplazarlo: agentes que componen la interfaz, fallback por rol y skills que le dan manos y ojos a Claude Code.',
-      'cat.ia.count': '6 canales',
-      'cat.ia.more': 'Ver los 6 · LLM / Orquestación',
+      'cat.ia.count': '7 canales',
+      'cat.ia.more': 'Ver los 7 · LLM / Orquestación',
 
       'cat.formacion.name': 'Formación',
       'cat.formacion.line': 'Enseñar lo que aprendí: cursos abiertos para que quien empieza —en el equipo o en la carrera— arranque sin esperar a nadie.',
@@ -270,6 +270,9 @@
       'proj.websight.tagline': 'Le da ojos a Claude Code: renderiza y captura su propio frontend.',
       'proj.websight.blurb': 'Skill + CLI + microservicio HTTP (Playwright/Chromium headless) que renderiza una URL o ruta local y devuelve un screenshot optimizado como image_url (máx 1080 px, JPEG q80), para que el agente pueda «ver» el frontend que acaba de escribir. Se instala como plugin de Claude Code (/plugin install websight@websight).',
 
+      'proj.uce.unit': 'escena pre-renderizada · agente',
+      'proj.uce.tagline': 'Que un agente construya y renderice escenas en Unreal Engine 5.8, sin tocar el editor.',
+      'proj.uce.blurb': 'Skill de conocimiento (SKILL.md + references + scripts + un ejemplo completo) para manejar Unreal Engine 5.8 desde un agente: el servidor MCP de Unreal y Python remoto para construir, assets de Fab y Megascans por script, terreno generado en Blender, agua Single Layer Water, follaje con PCG y árboles Megaplants con Nanite, y el cuadro final con Movie Render Queue fuera del editor o HighResShot. Salió del exterior de este portafolio y trae una tabla de síntoma, causa y arreglo con cada problema que apareció en el camino.',
       'proj.explodedview.unit': 'presentación 3D web',
       'proj.explodedview.tagline': 'Visores 3D orbitables, vistas explosionadas y turntables, para la web.',
       'proj.explodedview.blurb': 'Skill de conocimiento (SKILL.md + references + examples) para presentación 3D web-nativa: visores orbitables con HDR (<model-viewer>), vistas explosionadas y shaders custom con Three.js, turntables por secuencia de render y trayectorias en SVG. Trae dos tracks —Vanilla + CDN y React Three Fiber— para que el agente elija según el proyecto.',
@@ -516,8 +519,8 @@
 
       'cat.ia.name': 'LLM / Orchestration',
       'cat.ia.line': 'Orchestrate the model, don’t replace it: agents that compose the interface, per-role fallback, and skills that give Claude Code hands and eyes.',
-      'cat.ia.count': '6 channels',
-      'cat.ia.more': 'See all 6 · LLM / Orchestration',
+      'cat.ia.count': '7 channels',
+      'cat.ia.more': 'See all 7 · LLM / Orchestration',
 
       'cat.formacion.name': 'Training',
       'cat.formacion.line': 'Teaching what I learned: open courses so anyone starting out —on the team or in the degree— can get going without waiting on anyone.',
@@ -632,6 +635,9 @@
       'proj.websight.tagline': 'Gives Claude Code eyes: renders and captures its own frontend.',
       'proj.websight.blurb': 'A skill + CLI + HTTP microservice (Playwright/Chromium headless) that renders a URL or local path and returns an optimized screenshot as an image_url (max 1080 px, JPEG q80), so the agent can “see” the frontend it just wrote. It installs as a Claude Code plugin (/plugin install websight@websight).',
 
+      'proj.uce.unit': 'pre-rendered scene · agent',
+      'proj.uce.tagline': 'An agent building and rendering Unreal Engine 5.8 scenes, without touching the editor.',
+      'proj.uce.blurb': 'A knowledge skill (SKILL.md + references + scripts + a full example) for driving Unreal Engine 5.8 from an agent: Unreal\'s MCP server and remote Python to build, Fab and Megascans assets by script, terrain generated in Blender, Single Layer Water, PCG foliage and Nanite Megaplants trees, and the final frame through Movie Render Queue outside the editor or HighResShot. It came out of this portfolio\'s exterior and ships a symptom, cause and fix table for every problem met along the way.',
       'proj.explodedview.unit': 'web 3D presentation',
       'proj.explodedview.tagline': 'Orbitable 3D viewers, exploded views and turntables, for the web.',
       'proj.explodedview.blurb': 'A knowledge skill (SKILL.md + references + examples) for web-native 3D presentation: orbitable HDR viewers (<model-viewer>), exploded views and custom Three.js shaders, render-sequence turntables and SVG trajectories. It ships two tracks —Vanilla + CDN and React Three Fiber— so the agent can pick one to fit the project.',

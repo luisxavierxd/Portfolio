@@ -31,7 +31,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 <link id="fonts-css" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap">
 
-<link rel="stylesheet" href="styles.css?v=20261210a">
+<link rel="stylesheet" href="styles.css?v=20261211a">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
@@ -60,14 +60,14 @@
     <a class="backlink" href="./" data-page-link data-i18n="nav.back">Volver al tablero</a>
     <h1 class="subhead__title" data-i18n="cat.ia.name">LLM / Orquestación</h1>
     <p class="subhead__line" data-i18n="cat.ia.line">Orquestar el modelo, no reemplazarlo: agentes que componen la interfaz, fallback por rol y skills que le dan manos y ojos a Claude Code.</p>
-    <p class="subhead__count" data-i18n="cat.ia.count">6 canales</p>
+    <p class="subhead__count" data-i18n="cat.ia.count">7 canales</p>
   </section>
 
   <section class="section section--projects" aria-labelledby="board-heading" style="--ch: var(--ch-orchid)">
     <h2 id="board-heading" class="section__eyebrow" data-i18n="projects.eyebrow">Tablero de lecturas</h2>
 
     <!-- Two sub-groups, one continuous numbering: CH.5.1–5.3 are the in-house
-         orchestrators, CH.5.4–5.6 the capabilities I gave Claude Code. The
+         orchestrators, CH.5.4–5.7 the capabilities I gave Claude Code. The
          heading breaks the grid; the addresses read straight through. -->
     <h3 class="board__group" data-i18n="group.orquestacion">Orquestación propia</h3>
 
@@ -283,8 +283,41 @@
         </div>
       </article>
 
-      <article class="channel" style="--ch: var(--ch-magenta)">
+      <!-- unreal-claude-engine: the Unreal knowledge gathered while building the Sobre mí exterior. -->
+      <article id="unreal-claude-engine" class="channel" style="--ch: var(--ch-indigo)">
         <p class="channel__addr">CH.5.6</p>
+        <h3 class="channel__name">unreal-claude-engine</h3>
+        <p class="channel__reading">
+          <span class="reading__label" data-i18n="channel.readingLabel">LECTURA</span>
+          <span class="reading__value">UE 5.8</span>
+          <span class="reading__unit" data-i18n="proj.uce.unit">escena pre-renderizada · agente</span>
+        </p>
+        <svg class="trace" viewBox="0 0 120 36" aria-hidden="true" focusable="false"><!-- TRACE: unreal-claude-engine -
+             a mountain ridge drawn once, then the same line reflected under a waterline: a scene
+             and its render. -->
+          <path pathLength="1" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                d="M4 20 L22 12 L34 16 L50 4 L64 14 L78 8 L94 15 L116 20"/>
+          <path pathLength="1" fill="none" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"
+                d="M4 22 L22 30 L34 26 L50 34 L64 28 L78 32 L94 27 L116 22"/>
+        </svg>
+        <p class="channel__tagline" data-i18n="proj.uce.tagline">Que un agente construya y renderice escenas en Unreal Engine 5.8, sin tocar el editor.</p>
+        <p class="channel__blurb" data-i18n="proj.uce.blurb">Skill de conocimiento (SKILL.md + references + scripts + un ejemplo completo) para manejar Unreal Engine 5.8 desde un agente: el servidor MCP de Unreal y Python remoto para construir, assets de Fab y Megascans por script, terreno generado en Blender, agua Single Layer Water, follaje con PCG y árboles Megaplants con Nanite, y el cuadro final con Movie Render Queue fuera del editor o HighResShot. Salió del exterior de este portafolio y trae una tabla de síntoma, causa y arreglo con cada problema que apareció en el camino.</p>
+        <ul class="badges">
+          <li class="badge">Skill</li>
+          <li class="badge">Unreal Engine 5.8</li>
+          <li class="badge">MCP</li>
+          <li class="badge">Python</li>
+          <li class="badge">PCG</li>
+          <li class="badge">Nanite</li>
+          <li class="badge">Movie Render Queue</li>
+        </ul>
+        <div class="channel__links">
+          <a class="btn btn--code" href="https://github.com/luisxavierxd/unreal-claude-engine" target="_blank" rel="noopener noreferrer" data-i18n="proj.btn.code">Código</a>
+        </div>
+      </article>
+
+      <article class="channel" style="--ch: var(--ch-magenta)">
+        <p class="channel__addr">CH.5.7</p>
         <h3 class="channel__name">watermarks-remover</h3>
         <p class="channel__reading">
           <span class="reading__label" data-i18n="channel.readingLabel">LECTURA</span>
@@ -342,6 +375,6 @@
   <p class="footer__meta">© <span id="year"></span> · <span data-i18n="footer.tagline">sitio estático en GitHub Pages</span></p>
 </footer>
 
-<script src="main.js?v=20261210a" defer></script>
+<script src="main.js?v=20261211a" defer></script>
 </body>
 </html>
