@@ -2864,10 +2864,10 @@ button:focus-visible,
 }
 .blurb-toggle:hover { border-bottom-style: solid; }
 
-/* Cards in a row share a height and line their buttons up at the bottom —
-   until one of them opens (blurb or panel), then the row goes back to
-   content height so the others don't grow a dead gap. */
-.board:not(:has([aria-expanded="true"])) { align-items: stretch; }
+/* Cards in a row share a height and line their buttons up at the bottom, also
+   while one of them is open: opening "Leer más" grows its row, it never shrinks
+   the cards beside it. */
+.board { align-items: stretch; }
 .channel > .channel__links { margin-top: auto; }
 
 /* --------------------------------------------------------------------------
