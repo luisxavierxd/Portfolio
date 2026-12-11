@@ -16,7 +16,7 @@
   var es = function () { return (document.documentElement.lang || 'es').indexOf('en') !== 0; };
   var T = function (a, b) { return es() ? a : b; };
 
-  var Chess, game, engine, dlg, boardEl, statusEl, clockEls, selected = null, lastMove = null;
+  var Chess, game, engine, dlg, boardEl, statusEl, clockEls, topClock, bottomClock, selected = null, lastMove = null;
   var clock = { w: BASE, b: BASE }, turnStart = 0, ticker = null, over = false, started = false, flipped = false;
 
   btn.addEventListener('click', open);
@@ -45,18 +45,23 @@
     dlg.setAttribute('aria-label', T('Ajedrez bullet 1+0', '1+0 bullet chess'));
     dlg.innerHTML =
       '<div class="chess__top"><span class="chess__clock" data-c="b">1:00</span>' +
-      '<span class="chess__who">Bot ~' + ELO + '</span>' +
+      '<span class="chess__who"></span>' +
       '<button class="chess__close" type="button" aria-label="' + T('Cerrar', 'Close') + '">×</button></div>' +
       '<div class="chess__board" role="grid"></div>' +
       '<div class="chess__bottom"><span class="chess__clock" data-c="w">1:00</span>' +
       '<span class="chess__status" aria-live="polite"></span>' +
+      '<button class="chess__resign" type="button">' + T('Rendirse', 'Resign') + '</button>' +
       '<button class="chess__again" type="button">' + T('Revancha', 'Rematch') + '</button></div>' +
+      '<p class="chess__record" aria-live="polite"></p>' +
       '<p class="chess__note">' + T('Tú juegas con blancas en la primera; luego se alternan. Igual que en ', 'You take white first, then colours alternate. Same as on ') +
       '<a href="https://lichess.org/@/luisxavierxd" target="_blank" rel="noopener noreferrer">Lichess</a>.</p>';
     document.body.appendChild(dlg);
     boardEl = dlg.querySelector('.chess__board');
     statusEl = dlg.querySelector('.chess__status');
-    clockEls = { w: dlg.querySelector('[data-c="w"]'), b: dlg.querySelector('[data-c="b"]') };
+    topClock = dlg.querySelector('[data-c="b"]'); bottomClock = dlg.querySelector('[data-c="w"]');
+    dlg.querySelector('.chess__resign').addEventListener('click', function () {
+      if (!over) end(T('Te rendiste. Gana el bot.', 'You resigned. The bot wins.'), 'l');
+    });
     dlg.querySelector('.chess__close').addEventListener('click', function () { dlg.close(); });
     dlg.querySelector('.chess__again').addEventListener('click', function () { flipped = !flipped; newGame(); });
     dlg.addEventListener('close', stopClock);
@@ -74,8 +79,10 @@
     selected = null; lastMove = null; over = false; started = false;
     stopClock();
     send('ucinewgame'); send('isready');
-    dlg.querySelector('.chess__who').textContent = 'Bot ~' + ELO;
-    clockEls.w.parentNode.className = 'chess__' + (flipped ? 'top' : 'bottom');
+    // the bot's rating is set to Luis's own Lichess bullet rating
+    dlg.querySelector('.chess__who').textContent = 'Bot ~' + ELO + ' · ' + T('mi rating en Lichess', 'my Lichess rating');
+    clockEls = flipped ? { w: topClock, b: bottomClock } : { w: bottomClock, b: topClock };   // yours is always at the bottom
+    drawRecord();
     status(T('Te toca: el reloj arranca con tu primera jugada.', 'Your move: the clock starts with your first move.'));
     if (flipped) status(T('El bot abre con blancas.', 'The bot opens with white.'));
     render();
@@ -186,7 +193,7 @@
     ticker = setInterval(function () {
       drawClocks();
       var c = game.turn(), left = clock[c] - (performance.now() - turnStart);
-      if (left <= 0) { clock[c] = 0; end(c === me() ? T('Se te acabó el tiempo. Gana el bot.', 'You flagged. The bot wins.') : T('Al bot se le acabó el tiempo. ¡Ganaste!', 'The bot flagged. You win!')); }
+      if (left <= 0) { clock[c] = 0; end(c === me() ? T('Se te acabó el tiempo. Gana el bot.', 'You flagged. The bot wins.') : T('Al bot se le acabó el tiempo. ¡Ganaste!', 'The bot flagged. You win!'), c === me() ? 'l' : 'w'); }
     }, 100);
   }
   function stopClock() { if (ticker) { clearInterval(ticker); ticker = null; } }
@@ -205,11 +212,28 @@
 
   function checkEnd() {
     if (!game.isGameOver()) return false;
-    if (game.isCheckmate()) end(game.turn() === me() ? T('Jaque mate. Gana el bot.', 'Checkmate. The bot wins.') : T('¡Jaque mate! Ganaste.', 'Checkmate! You win.'));
-    else end(T('Tablas.', 'Draw.'));
+    if (game.isCheckmate()) end(game.turn() === me() ? T('Jaque mate. Gana el bot.', 'Checkmate. The bot wins.') : T('¡Jaque mate! Ganaste.', 'Checkmate! You win.'), game.turn() === me() ? 'l' : 'w');
+    else end(T('Tablas.', 'Draw.'), 'd');
     return true;
   }
 
-  function end(msg) { over = true; stopClock(); send('stop'); status(msg); drawClocks(); }
+  function end(msg, result) {
+    over = true; stopClock(); send('stop'); status(msg); drawClocks();
+    if (result && started) { var r = record(); r[result] += 1; saveRecord(r); }   // a game counts once a move was made
+    drawRecord();
+  }
+
+  /* Your score against the bot, kept in this browser only (localStorage). */
+  var KEY = 'lx-chess-record';
+  function record() {
+    try { var r = JSON.parse(localStorage.getItem(KEY)); if (r && 'w' in r) return r; } catch (e) { /* blocked */ }
+    return { w: 0, l: 0, d: 0 };
+  }
+  function saveRecord(r) { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { /* blocked */ } }
+  function drawRecord() {
+    var r = record(), el = dlg.querySelector('.chess__record');
+    el.textContent = T('Tu récord contra el bot: ', 'Your record vs the bot: ') + r.w + T(' ganadas · ', ' won · ') +
+      r.l + T(' perdidas · ', ' lost · ') + r.d + T(' tablas', ' drawn');
+  }
   function status(t) { statusEl.textContent = t; }
 })();
