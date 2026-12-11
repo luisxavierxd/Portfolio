@@ -1,5 +1,5 @@
 {
- "_doc": "Two fixed shots of the exterior. sun = [pitch, yaw] of the directional light while rendering that shot.",
+ "_doc": "Fixed shots of the exterior. sun=[pitch,yaw] while rendering; fstop (exposure kept via ISO); near_clip_cm hides twigs right at the lens. The site uses 'shore'.",
  "aerial": {
   "camera": "Station_Aerial",
   "sun": [
@@ -14,6 +14,7 @@
    -14,
    32
   ],
-  "exposure": 10.6
+  "exposure": 10.6,
+  "fstop": 8.0
  }
 }

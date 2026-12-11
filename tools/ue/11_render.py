@@ -30,9 +30,16 @@ pp.set_editor_property("settings", s)
 # values (f/4, ISO 100, 1/60) so the render matches what was approved in the editor.
 for cfg_ in shots.values():
     cc = A[cfg_["camera"]].get_cine_camera_component()
-    cc.set_editor_property("current_aperture", 4.0)
+    fstop = cfg_.get("fstop", 4.0)
+    cc.set_editor_property("current_aperture", fstop)
     pst = cc.get_editor_property("post_process_settings")
-    pst.override_camera_iso = True; pst.camera_iso = 100.0
+    # same exposure at any f-stop: ISO grows with the square of the f-number (f/4 @ ISO 100 = reference)
+    pst.override_camera_iso = True; pst.camera_iso = 100.0 * (fstop / 4.0) ** 2
+    # nothing closer than near_clip_cm is drawn: twigs the editor's simplified tree didn't show
+    # optional per-shot near clip; without it the render's global one applies (render.ps1 -NearClip)
+    cc.set_editor_property("override_custom_near_clipping_plane", "near_clip_cm" in cfg_)
+    if "near_clip_cm" in cfg_:
+        cc.set_editor_property("custom_near_clipping_plane", float(cfg_["near_clip_cm"]))
     pst.override_camera_shutter_speed = True; pst.camera_shutter_speed = 60.0
     cc.set_editor_property("post_process_settings", pst)
 A["Sun"].root_component.set_mobility(unreal.ComponentMobility.MOVABLE)
@@ -88,10 +95,12 @@ for shot, cfg in shots.items():
     dp.set_editor_property("additional_post_process_materials", [depth])
     c.find_or_add_setting_by_class(unreal.MoviePipelineImageSequenceOutput_EXR)
     aa = c.find_or_add_setting_by_class(unreal.MoviePipelineAntiAliasingSetting)
-    aa.spatial_sample_count = 1
-    aa.temporal_sample_count = 8
+    # samples in space, not in time: with temporal samples the wind moved the leaves between
+    # them and each leaf came out as a semi-transparent ghost
+    aa.spatial_sample_count = 8
+    aa.temporal_sample_count = 1
     aa.override_anti_aliasing = True
-    aa.anti_aliasing_method = unreal.AntiAliasingMethod.AAM_NONE   # the temporal samples do the AA
+    aa.anti_aliasing_method = unreal.AntiAliasingMethod.AAM_NONE   # the 8 jittered spatial samples do the AA
     aa.engine_warm_up_count = 400       # Nanite streams the fine detail in over real frames
     aa.render_warm_up_count = 32
     aa.use_camera_cut_for_warm_up = False
